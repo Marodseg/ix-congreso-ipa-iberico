@@ -73,7 +73,51 @@ function listaFechas(frag) {
 const innerOf = (n) => n.html.replace(/^<p>/, '').replace(/<\/p>$/, '').replace(/\u00a0/g, ' ').trim();
 
 const out = {};
-const save = (name, html) => fs.writeFileSync(path.join(OUT, name + '.html'), html.trim() + '\n');
+
+// Correcciones editoriales acordadas (se reaplican en cada `pnpm convert`).
+// No se toca el PDF de la 1.ª circular. Se mantiene "bianual" del original.
+const NOMBRES_DRA = new Set(['carolina']);
+function trato(nombre) {
+  if (/^Dr[a]?\.?\s/.test(nombre)) return nombre;
+  const first = nombre.split(/\s+/)[0].normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  return `${NOMBRES_DRA.has(first) ? 'Dra.' : 'Dr.'} ${nombre}`;
+}
+
+function aplicarCorrecciones(html) {
+  const pares = [
+    ['Spainish', 'Spanish'],
+    ['Portuuese', 'Portuguese'],
+    ['specialists researchers', 'specialist researchers'],
+    ['which bring together', 'which brings together'],
+    ['which defined its landscape nowadays', 'which have shaped its landscape today'],
+    ['wil lbe', 'will be'],
+    ['All abstracts Will be', 'All abstracts will be'],
+    ['poster Communications', 'poster communications'],
+    ['Researches', 'Researchers'],
+    ['Universitat Barcelona', 'Universitat de Barcelona'],
+    ['collaborations', 'collaborators'],
+    ['Geografia', 'Geografía'],
+    ['16.00', '16:00'],
+    ['IX-IPA Ibérico', 'IX IPA Ibérico'],
+  ];
+  for (const [a, b] of pares) html = html.replaceAll(a, b);
+  html = html.replaceAll('Registro participación', 'Registro de participación');
+  // Fechas oficiales en la web: diciembre 2026 (el PDF de la 1.ª circular no se modifica).
+  html = html.replace(/(2nd circular<\/strong>: <strong>)noviembre 2026/g, '$1diciembre 2026');
+  html = html.replace(/(Envío resúmenes<\/strong> \(abstracts\): <strong>)noviembre 2026/g, '$1diciembre 2026');
+  html = html.replace(/(Registro de participación ?<\/strong>\(registration\): <strong>)noviembre 2026/g, '$1diciembre 2026');
+  html = html.replace(/antes del 25 de abril(?! de 2027)/g, 'antes del 25 de abril de 2027');
+  html = html.replace(/después del 25 de abril(?! de 2027)/g, 'después del 25 de abril de 2027');
+  html = html.replace(/before 25<sup>th<\/sup> april/gi, 'before 25 April 2027');
+  html = html.replace(/after 25<sup>th<\/sup> april/gi, 'after 25 April 2027');
+  html = html.replace(/before 25th april/gi, 'before 25 April 2027');
+  html = html.replace(/after 25th april/gi, 'after 25 April 2027');
+  html = html.replace(/<td>(250|275|175|200)<\/td>/g, '<td>$1&nbsp;€</td>');
+  html = html.replaceAll('Miércoles, 30 de junio, 21:30', 'Miércoles, 30 de junio, 9:30');
+  return html;
+}
+
+const save = (name, html) => fs.writeFileSync(path.join(OUT, name + '.html'), aplicarCorrecciones(html).trim() + '\n');
 
 // ---------- 01 Portada: título del congreso ----------
 {
@@ -138,17 +182,19 @@ ${listaFechas(fechas)}
   const n = nodes.filter((x) => !isBanner(x));
   let html = '';
   let open = false;
+  let id = '';
   for (const x of n) {
     if (/^Comité /.test(x.text)) {
       if (open) html += '</ul>\n</section>\n';
       const [es, en] = x.text.split('/');
-      const id = es.includes('Organizador') ? 'organizador' : 'cientifico';
+      id = es.includes('Organizador') ? 'organizador' : 'cientifico';
       html += `<section aria-labelledby="${id}">\n<h2 id="${id}">${esc(es)} <span class="alt" lang="en">/ ${esc(en)}</span></h2>\n<ul class="personas">\n`;
       open = true;
     } else {
       const m = x.text.match(/^(.*?)\s*\|\s*(.*)$/);
       if (!m) { console.warn('! línea de comité no reconocida:', x.text); continue; }
-      html += `<li><span class="persona">${esc(m[1])}</span> <span class="centro">${esc(m[2])}</span></li>\n`;
+      const nombre = id === 'organizador' ? trato(m[1]) : m[1];
+      html += `<li><span class="persona">${esc(nombre)}</span> <span class="centro">${esc(m[2])}</span></li>\n`;
     }
   }
   html += '</ul>\n</section>';

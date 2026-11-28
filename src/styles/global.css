@@ -76,8 +76,8 @@ a.cabecera__fila:hover .titulo__2 { color: var(--enlace); }
   border-bottom: 1px solid var(--hielo);
 }
 .carrusel__cuenta { margin: 0 0 0 auto; font-size: 0.95rem; color: var(--suave); font-variant-numeric: tabular-nums; }
-@media (min-width: 40rem) { .carrusel__marco { aspect-ratio: 2.4 / 1; } }
-@media (min-width: 64rem) { .carrusel__marco { aspect-ratio: 3 / 1; } }
+@media (min-width: 40rem) { .carrusel__marco { aspect-ratio: 2 / 1; } }
+@media (min-width: 64rem) { .carrusel__marco { aspect-ratio: 2.2 / 1; } }
 @media (prefers-reduced-motion: reduce) {
   .carrusel__slide, .carrusel__slide.is-active { transition: none; }
 }
@@ -152,10 +152,43 @@ button[hidden], .carrusel__barra[hidden] { display: none !important; }
 .prosa h2 { font-size: 1.55rem; }
 .prosa h3 { font-size: 1.2rem; }
 .prosa > section:first-child > h2:first-child, .prosa > article > h2:first-child { margin-top: 0; }
+.prosa section > h2:first-child, .prosa section > h3:first-child { margin-top: 0; }
+.prosa > section + section,
+.prosa > article > section + section {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--hielo);
+}
 .prosa .alt { font-family: var(--sans); font-weight: 400; font-style: italic; color: var(--suave); font-size: 0.82em; }
 .prosa h3.sr-only { margin: 0; }
 .lead p { font-family: var(--serif); font-size: 1.22rem; line-height: 1.6; color: var(--tinta); }
 .prosa ul, .prosa ol { padding-left: 1.3rem; }
+
+/* Justificación de párrafos largos a partir de 40 rem; no se aplica a listas, tablas ni títulos. */
+@media (min-width: 40rem) {
+  .prosa p {
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    hyphenate-limit-chars: 6 3 3;
+  }
+  .prosa li,
+  .prosa th,
+  .prosa td,
+  .prosa h1,
+  .prosa h2,
+  .prosa h3,
+  .prosa caption,
+  .resumen p,
+  .destacado,
+  .firma,
+  .aviso p,
+  .descarga,
+  .cuotas .nota {
+    text-align: start;
+    hyphens: manual;
+  }
+}
 
 /* Resumen de jornadas */
 .resumen { background: var(--niebla); border-top: 3px solid var(--marino); padding: 1.25rem 1.5rem 1.5rem; margin: 2rem 0; max-width: var(--medida); }
