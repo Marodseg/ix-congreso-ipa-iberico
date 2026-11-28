@@ -145,28 +145,23 @@ ${n[iEn].html}
 }
 
 // ---------- 03 Circulares ----------
+// Solo el texto de la circular (y el PDF se enlaza en la plantilla).
+// El recuadro de jornadas y la lista de fechas importantes no se incluyen:
+// viven en Bienvenida y en la pestaña Fechas importantes, respectivamente.
 {
   const { nodes } = await toHtml('03_CircularesWeb');
   const n = nodes.filter((x) => !isBanner(x) && !(x.hasImg && x.text === ''));
   const iEs = n.findIndex((x) => x.text.startsWith('Siguiendo la tradicional'));
   const iEn = n.findIndex((x) => x.text.startsWith('In keeping with'));
-  const res = resumenJornadas(n);
-  const iF = n.findIndex((x) => x.text.startsWith('Fechas importantes'));
   const iLugar = n.findIndex((x) => x.text.startsWith('Lugar de Celebración'));
-  const fechas = n.slice(iF + 1, iLugar).map(innerOf);
   const lugar = n[iLugar + 1];
   const firma = n.filter((x) => x.text.startsWith('El Comité Organizador') || x.text.startsWith('Santander,')).map((x) => clean(x.text).replace(/,$/, ''));
   save('circulares', `
 <article class="circular" aria-labelledby="circular-titulo">
 <h2 id="circular-titulo">1<sup>st</sup> Circular</h2>
 <div class="lead" lang="es">${n[iEs].html}</div>
-${res.html}
 <section lang="en" aria-labelledby="circular-en"><h3 id="circular-en" class="sr-only">English version</h3>
 ${n[iEn].html}
-</section>
-<section aria-labelledby="circ-fechas">
-<h3 id="circ-fechas">Fechas importantes <span class="alt" lang="en">/ Important deadlines</span></h3>
-${listaFechas(fechas)}
 </section>
 <section aria-labelledby="circ-lugar">
 <h3 id="circ-lugar">Lugar de Celebración <span class="alt" lang="en">/ place</span></h3>
