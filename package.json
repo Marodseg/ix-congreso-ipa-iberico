@@ -1,0 +1,28 @@
+{
+  "name": "congreso-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Sitio web del IX Congreso Ibérico de la International Permafrost Association (Potes, Cantabria, 28-30 de junio de 2027).",
+  "packageManager": "pnpm@10.34.6",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "convert": "node scripts/convert-docx.mjs",
+    "images": "node scripts/optimize-images.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/source-sans-3": "^5.3.1",
+    "@fontsource-variable/source-serif-4": "^5.3.1",
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "cheerio": "^1.2.0",
+    "mammoth": "^1.13.0",
+    "sharp": "^0.35.5"
+  }
+}

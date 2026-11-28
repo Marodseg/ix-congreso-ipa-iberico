@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import html from '../content/bienvenida.html?raw';
+---
+<Base titulo="Bienvenida" descripcion="IX Congreso Ibérico de la International Permafrost Association. Potes (Cantabria), 28-30 de junio de 2027, en el Centro de Estudios Lebaniegos." inicio>
+  <div class="prosa" set:html={html} />
+</Base>

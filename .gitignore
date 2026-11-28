@@ -1,0 +1,29 @@
+# Dependencias y compilado
+node_modules/
+dist/
+.astro/
+
+# Entorno y registros
+.env
+.env.*
+!.env.example
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+._*
+.idea/
+.vscode/
+*.swp
+*~
+
+# Archivos temporales y empaquetados
+*.zip
+*.tar
+*.tar.gz
+*.tgz

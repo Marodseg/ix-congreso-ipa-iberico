@@ -1,0 +1,298 @@
+[
+  {
+    "id": "01",
+    "original": "11040578_817067961664134_9020207271914185264_o.jpg",
+    "width": 2048,
+    "height": 1536,
+    "files": [
+      {
+        "width": 480,
+        "file": "01-480.webp"
+      },
+      {
+        "width": 800,
+        "file": "01-800.webp"
+      },
+      {
+        "width": 1200,
+        "file": "01-1200.webp"
+      },
+      {
+        "width": 1800,
+        "file": "01-1800.webp"
+      }
+    ]
+  },
+  {
+    "id": "02",
+    "original": "11187137_817068071664123_797830806343049633_o.jpg",
+    "width": 2048,
+    "height": 1365,
+    "files": [
+      {
+        "width": 480,
+        "file": "02-480.webp"
+      },
+      {
+        "width": 800,
+        "file": "02-800.webp"
+      },
+      {
+        "width": 1200,
+        "file": "02-1200.webp"
+      },
+      {
+        "width": 1800,
+        "file": "02-1800.webp"
+      }
+    ]
+  },
+  {
+    "id": "03",
+    "original": "20260826_145709_GR_Argualas.jpg",
+    "width": 7536,
+    "height": 3520,
+    "files": [
+      {
+        "width": 480,
+        "file": "03-480.webp"
+      },
+      {
+        "width": 800,
+        "file": "03-800.webp"
+      },
+      {
+        "width": 1200,
+        "file": "03-1200.webp"
+      },
+      {
+        "width": 1800,
+        "file": "03-1800.webp"
+      }
+    ]
+  },
+  {
+    "id": "04",
+    "original": "20260829_155921.jpg",
+    "width": 2560,
+    "height": 1184,
+    "files": [
+      {
+        "width": 480,
+        "file": "04-480.webp"
+      },
+      {
+        "width": 800,
+        "file": "04-800.webp"
+      },
+      {
+        "width": 1200,
+        "file": "04-1200.webp"
+      },
+      {
+        "width": 1800,
+        "file": "04-1800.webp"
+      }
+    ]
+  },
+  {
+    "id": "05",
+    "original": "IMG-20260826-WA0013.jpg",
+    "width": 1920,
+    "height": 1080,
+    "files": [
+      {
+        "width": 480,
+        "file": "05-480.webp"
+      },
+      {
+        "width": 800,
+        "file": "05-800.webp"
+      },
+      {
+        "width": 1200,
+        "file": "05-1200.webp"
+      },
+      {
+        "width": 1800,
+        "file": "05-1800.webp"
+      }
+    ]
+  },
+  {
+    "id": "06",
+    "original": "IMG-20260826-WA0034.jpg",
+    "width": 2048,
+    "height": 1536,
+    "files": [
+      {
+        "width": 480,
+        "file": "06-480.webp"
+      },
+      {
+        "width": 800,
+        "file": "06-800.webp"
+      },
+      {
+        "width": 1200,
+        "file": "06-1200.webp"
+      },
+      {
+        "width": 1800,
+        "file": "06-1800.webp"
+      }
+    ]
+  },
+  {
+    "id": "07",
+    "original": "IMG-20260826-WA0037.jpg",
+    "width": 1640,
+    "height": 1232,
+    "files": [
+      {
+        "width": 480,
+        "file": "07-480.webp"
+      },
+      {
+        "width": 800,
+        "file": "07-800.webp"
+      },
+      {
+        "width": 1200,
+        "file": "07-1200.webp"
+      }
+    ]
+  },
+  {
+    "id": "08",
+    "original": "IMG-20260827-WA0051.jpg",
+    "width": 1600,
+    "height": 738,
+    "files": [
+      {
+        "width": 480,
+        "file": "08-480.webp"
+      },
+      {
+        "width": 800,
+        "file": "08-800.webp"
+      },
+      {
+        "width": 1200,
+        "file": "08-1200.webp"
+      }
+    ]
+  },
+  {
+    "id": "09",
+    "original": "IMG-20260829-WA0032.jpg",
+    "width": 1750,
+    "height": 398,
+    "files": [
+      {
+        "width": 480,
+        "file": "09-480.webp"
+      },
+      {
+        "width": 800,
+        "file": "09-800.webp"
+      },
+      {
+        "width": 1200,
+        "file": "09-1200.webp"
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "original": "IMG_20160321_110524_.jpg",
+    "width": 1408,
+    "height": 400,
+    "files": [
+      {
+        "width": 480,
+        "file": "10-480.webp"
+      },
+      {
+        "width": 800,
+        "file": "10-800.webp"
+      },
+      {
+        "width": 1200,
+        "file": "10-1200.webp"
+      }
+    ]
+  },
+  {
+    "id": "11",
+    "original": "IMG_20160321_110548.jpg",
+    "width": 2128,
+    "height": 560,
+    "files": [
+      {
+        "width": 480,
+        "file": "11-480.webp"
+      },
+      {
+        "width": 800,
+        "file": "11-800.webp"
+      },
+      {
+        "width": 1200,
+        "file": "11-1200.webp"
+      },
+      {
+        "width": 1800,
+        "file": "11-1800.webp"
+      }
+    ]
+  },
+  {
+    "id": "12",
+    "original": "IMG_20160321_151634_.jpg",
+    "width": 3264,
+    "height": 2448,
+    "files": [
+      {
+        "width": 480,
+        "file": "12-480.webp"
+      },
+      {
+        "width": 800,
+        "file": "12-800.webp"
+      },
+      {
+        "width": 1200,
+        "file": "12-1200.webp"
+      },
+      {
+        "width": 1800,
+        "file": "12-1800.webp"
+      }
+    ]
+  },
+  {
+    "id": "13",
+    "original": "Picos-2012-H9-09.jpg",
+    "width": 1806,
+    "height": 1200,
+    "files": [
+      {
+        "width": 480,
+        "file": "13-480.webp"
+      },
+      {
+        "width": 800,
+        "file": "13-800.webp"
+      },
+      {
+        "width": 1200,
+        "file": "13-1200.webp"
+      },
+      {
+        "width": 1800,
+        "file": "13-1800.webp"
+      }
+    ]
+  }
+]

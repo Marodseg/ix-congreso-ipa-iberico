@@ -1,0 +1,57 @@
+---
+import { secciones } from '../data/secciones';
+interface Props { actual?: string }
+const { actual } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const items = [{ slug: '', etiqueta: 'Bienvenida' }, ...secciones];
+const etiquetaActual = items.find((s) => s.slug === (actual ?? ''))?.etiqueta ?? 'Bienvenida';
+---
+<div class="lateral" data-lateral>
+  <button type="button" class="lateral__boton" aria-expanded="false" aria-controls="menu-secciones" hidden data-lateral-boton>
+    <span class="lateral__boton-texto"><span class="lateral__boton-pre">Secciones</span><span class="lateral__boton-actual">{etiquetaActual}</span></span>
+    <svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2.5 5.5L8 11l5.5-5.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+  </button>
+  <nav class="menu" id="menu-secciones" aria-label="Secciones del congreso" data-menu>
+    <ul>
+      {items.map((s) => (
+        <li>
+          <a href={s.slug ? `${base}${s.slug}/` : base} aria-current={(actual ?? '') === s.slug ? 'page' : undefined}>{s.etiqueta}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</div>
+
+<script>
+  const wrap = document.querySelector<HTMLElement>('[data-lateral]');
+  const boton = document.querySelector<HTMLButtonElement>('[data-lateral-boton]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  if (wrap && boton && menu) {
+    const mq = window.matchMedia('(max-width: 59.99rem)');
+    const close = () => {
+      boton.setAttribute('aria-expanded', 'false');
+      sync();
+    };
+    const sync = () => {
+      boton.hidden = !mq.matches;
+      menu.hidden = mq.matches && boton.getAttribute('aria-expanded') !== 'true';
+    };
+    boton.addEventListener('click', () => {
+      const open = boton.getAttribute('aria-expanded') === 'true';
+      boton.setAttribute('aria-expanded', String(!open));
+      sync();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mq.matches && boton.getAttribute('aria-expanded') === 'true') {
+        close();
+        boton.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!mq.matches || boton.getAttribute('aria-expanded') !== 'true') return;
+      if (!wrap.contains(e.target as Node)) close();
+    });
+    mq.addEventListener('change', sync);
+    sync();
+  }
+</script>

@@ -1,0 +1,126 @@
+---
+import { diapositivas } from '../data/carrusel';
+const total = diapositivas.length;
+const sizes = '(min-width: 1240px) 1200px, 100vw';
+---
+<section class="carrusel" aria-roledescription="carrusel" aria-label="Fotografías del congreso" data-carrusel>
+  <div class="carrusel__marco">
+    <div class="carrusel__pista" id="carrusel-pista" aria-live="off" data-pista>
+      {diapositivas.map((d, i) => (
+        <div
+          class={`carrusel__slide${i === 0 ? ' is-active' : ''}`}
+          role="group"
+          aria-roledescription="diapositiva"
+          aria-label={`${i + 1} de ${total}`}
+        >
+          {i === 0 ? (
+            <img src={d.fallback} srcset={d.srcset} sizes={sizes} width={d.width} height={d.height} alt={d.alt} style={`object-position:${d.pos}`} fetchpriority="high" decoding="async" />
+          ) : (
+            <img data-src={d.fallback} data-srcset={d.srcset} sizes={sizes} width={d.width} height={d.height} alt={d.alt} style={`object-position:${d.pos}`} decoding="async" />
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="carrusel__barra" hidden data-barra>
+    <button type="button" class="btn btn--primario" data-toggle aria-controls="carrusel-pista" aria-label="Pausar el carrusel">
+      <svg class="ico ico--pausa" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg>
+      <svg class="ico ico--play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" hidden><path d="M4 2l10 6-10 6z"/></svg>
+      <span data-toggle-texto>Pausar</span>
+    </button>
+    <button type="button" class="btn" data-prev aria-controls="carrusel-pista" aria-label="Fotografía anterior">
+      <svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10.5 2.5L5 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span class="btn__texto">Anterior</span>
+    </button>
+    <button type="button" class="btn" data-next aria-controls="carrusel-pista" aria-label="Fotografía siguiente">
+      <span class="btn__texto">Siguiente</span>
+      <svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5.5 2.5L11 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+    <p class="carrusel__cuenta" aria-hidden="true"><span data-actual>1</span> / {total}</p>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-carrusel]');
+  if (root) {
+    const slides = Array.from(root.querySelectorAll<HTMLElement>('.carrusel__slide'));
+    const pista = root.querySelector<HTMLElement>('[data-pista]')!;
+    const barra = root.querySelector<HTMLElement>('[data-barra]')!;
+    const toggle = root.querySelector<HTMLButtonElement>('[data-toggle]')!;
+    const toggleTexto = root.querySelector<HTMLElement>('[data-toggle-texto]')!;
+    const icoPausa = root.querySelector<SVGElement>('.ico--pausa')!;
+    const icoPlay = root.querySelector<SVGElement>('.ico--play')!;
+    const actual = root.querySelector<HTMLElement>('[data-actual]')!;
+    const INTERVALO = 6000;
+    const KEY = 'carrusel-pausado';
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let stored: string | null = null;
+    try { stored = sessionStorage.getItem(KEY); } catch {}
+    // Con "reducir movimiento" el carrusel no arranca solo, salvo que la persona lo active.
+    let playing = stored === null ? !reduce.matches : stored !== '1';
+    let index = 0;
+    let timer: number | undefined;
+    let temporalPause = false;
+
+    const load = (i: number) => {
+      const img = slides[(i + slides.length) % slides.length].querySelector<HTMLImageElement>('img[data-src]');
+      if (!img) return;
+      img.srcset = img.dataset.srcset!;
+      img.src = img.dataset.src!;
+      img.removeAttribute('data-src');
+      img.removeAttribute('data-srcset');
+    };
+
+    const show = (i: number) => {
+      index = (i + slides.length) % slides.length;
+      slides.forEach((s, k) => s.classList.toggle('is-active', k === index));
+      actual.textContent = String(index + 1);
+      load(index);
+      load(index + 1);
+    };
+
+    const stop = () => { if (timer) { window.clearInterval(timer); timer = undefined; } };
+    const start = () => {
+      stop();
+      if (playing && !temporalPause && !document.hidden) timer = window.setInterval(() => show(index + 1), INTERVALO);
+    };
+
+    const render = () => {
+      toggle.setAttribute('aria-label', playing ? 'Pausar el carrusel' : 'Reanudar el carrusel');
+      toggleTexto.textContent = playing ? 'Pausar' : 'Reproducir';
+      icoPausa.toggleAttribute('hidden', !playing);
+      icoPlay.toggleAttribute('hidden', playing);
+      // Sin avance automático, los lectores de pantalla pueden anunciar el cambio de diapositiva.
+      pista.setAttribute('aria-live', playing ? 'off' : 'polite');
+    };
+
+    const setPlaying = (value: boolean) => {
+      playing = value;
+      try { sessionStorage.setItem(KEY, value ? '0' : '1'); } catch {}
+      render();
+      start();
+    };
+
+    toggle.addEventListener('click', () => setPlaying(!playing));
+    root.querySelector('[data-prev]')!.addEventListener('click', () => { show(index - 1); start(); });
+    root.querySelector('[data-next]')!.addEventListener('click', () => { show(index + 1); start(); });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(index - 1); start(); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(index + 1); start(); }
+    });
+
+    // Pausa temporal al pasar el ratón o al tener el foco dentro (sin cambiar el botón).
+    root.addEventListener('mouseenter', () => { temporalPause = true; start(); });
+    root.addEventListener('mouseleave', () => { temporalPause = false; start(); });
+    root.addEventListener('focusin', () => { temporalPause = true; start(); });
+    root.addEventListener('focusout', () => { temporalPause = false; start(); });
+    document.addEventListener('visibilitychange', start);
+
+    barra.hidden = false;
+    root.classList.add('is-enhanced');
+    render();
+    show(0);
+    start();
+  }
+</script>
