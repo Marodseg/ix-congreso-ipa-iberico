@@ -376,11 +376,13 @@ ${body.map(rowHtml).join('\n')}
 <h2 id="reembolsos-en">Refunds</h2>
 <p>In case of cancellation, the full registration fee will be refunded before May 16th, and 50% of the fee will be refunded between May 17th and June 1st. No refunds will be issued after June 1st.</p>
 </section>
-<section class="tramite" aria-labelledby="t0">
-<h2 id="t0">Formulario de inscripción</h2>
-<ul>
-<li>La inscripción debe realizarse desde la página web: <a href="${FORMULARIO}">Enlace al formulario de Torres Quevedo</a></li>
-</ul>
+<section class="tramite" lang="es" aria-labelledby="form-es">
+<h2 id="form-es">Formulario de inscripción</h2>
+<p>La inscripción debe realizarse desde la página web: <a href="${FORMULARIO}">enlace al formulario de Torres Quevedo</a>.</p>
+</section>
+<section class="tramite" lang="en" aria-labelledby="form-en">
+<h2 id="form-en">Registration form</h2>
+<p>Registration must be completed on the website: <a href="${FORMULARIO}">link to the Torres Quevedo registration form</a>.</p>
 </section>`);
 }
 
