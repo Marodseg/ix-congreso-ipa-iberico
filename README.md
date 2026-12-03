@@ -28,24 +28,24 @@ Otras órdenes:
 | `pnpm preview` | Sirve el contenido de `dist/` en local |
 | `pnpm convert` | Regenera el HTML de `src/content/` a partir de los documentos Word de `source/docx/` |
 | `pnpm images` | Actualiza los logotipos de `public/img/logos/` a partir de `source/logos/` |
-| `pnpm images "<carpeta>"` | Además, genera el carrusel (solo archivos JPG de esa carpeta) |
+| `pnpm images "<carpeta>"` | Además, genera el carrusel a partir de las fotografías (JPG) y los gráficos (PNG) de esa carpeta |
 
-`pnpm convert` vuelve a escribir los archivos de `src/content/`. Si ha editado esos HTML a mano, revise el resultado antes de conservarlo.
+`pnpm convert` vuelve a escribir los archivos de `src/content/`. Las correcciones editoriales acordadas con la organización (erratas, fechas, textos de Circulares, Contribuciones e Inscripciones, etc.) están en `scripts/convert-docx.mjs` y se reaplican en cada ejecución. Si ha editado esos HTML a mano, revise el resultado antes de conservarlo.
 
 ## Cómo está organizado
 
 ```
 source/docx/       Documentos de origen (una carpeta por sección)
-source/logos/      Logotipos en PNG
+source/logos/      Logotipos del pie y de la cabecera
 scripts/           Conversión de documentos e imágenes
 src/content/       HTML de cada sección
 src/data/          Menú, título de portada y datos del carrusel
 src/components/    Cabecera, carrusel, menú y pie
 src/pages/         Rutas del sitio
-public/            Imágenes del carrusel, logotipos, favicon y la circular en PDF
+public/            Imágenes del carrusel, logotipos, favicon, circular en PDF (docs/) y plantilla y logotipo para descargar (descargas/)
 ```
 
-Las secciones del menú se declaran en `src/data/secciones.ts`. El título que aparece junto al logotipo está en `src/data/portada.json`. Los textos alternativos de las fotografías del carrusel están en `src/data/carrusel.ts`.
+Las secciones del menú se declaran en `src/data/secciones.ts`. El título que aparece junto al logotipo está en `src/data/portada.json`. Los textos alternativos de las imágenes del carrusel y su orden están en `src/data/carrusel.ts`. Las circulares publicadas se enlazan desde la lista de `scripts/convert-docx.mjs` (sección 03).
 
 ## Publicación en GitHub Pages
 

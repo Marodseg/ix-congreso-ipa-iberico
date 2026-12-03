@@ -71,6 +71,8 @@ a.cabecera__fila:hover .titulo__2 { color: var(--enlace); }
 .carrusel__slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.7s ease, visibility 0s linear 0.7s; }
 .carrusel__slide.is-active { opacity: 1; visibility: visible; transition: opacity 0.7s ease, visibility 0s; }
 .carrusel__slide img { width: 100%; height: 100%; object-fit: cover; }
+.carrusel__slide--grafico { background: var(--blanco); box-shadow: inset 0 0 0 1px var(--hielo); }
+.carrusel__slide--grafico img { object-fit: contain; }
 .carrusel__barra {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.6rem 0;
   border-bottom: 1px solid var(--hielo);
@@ -182,6 +184,9 @@ button[hidden], .carrusel__barra[hidden] { display: none !important; }
   .resumen p,
   .destacado,
   .firma,
+  .plazo,
+  .normas p,
+  #formatos p,
   .aviso p,
   .descarga,
   .cuotas .nota {
@@ -221,11 +226,21 @@ button[hidden], .carrusel__barra[hidden] { display: none !important; }
 .foto img { width: 100%; height: auto; background: var(--niebla); }
 .enlaces { list-style: none; padding: 0 !important; word-break: break-word; }
 .enlaces li { padding: 0.2rem 0; }
-.aviso { background: var(--niebla); border-top: 3px solid var(--tierra); padding: 0.1rem 1.5rem 0.4rem; margin-top: 2.2rem; }
-.aviso h2 { font-size: 1.15rem; margin-top: 1.1rem; }
+/* Advertencia importante: más grande y en tono tierra para que destaque */
+.prosa > section.aviso {
+  background: #f6efe7;
+  border: 2px solid var(--tierra);
+  border-left-width: 10px;
+  padding: 1.25rem 1.75rem 0.75rem;
+  margin-top: 2.75rem;
+  max-width: var(--medida);
+}
+.aviso h2 { font-size: 1.6rem; color: #5b4538; margin: 0 0 0.6rem; }
+.aviso p { font-size: 1.3rem; line-height: 1.5; color: var(--tinta); }
+.aviso strong { color: #5b4538; }
 
 /* Inscripciones */
-.tramite h3 { font-family: var(--sans); font-size: 1.05rem; letter-spacing: 0.01em; font-weight: 700; color: var(--marino); margin-top: 2rem; }
+.tramite h2, .tramite h3 { font-family: var(--sans); font-size: 1.05rem; letter-spacing: 0.01em; font-weight: 700; color: var(--marino); margin-top: 2rem; }
 .tramite ul { margin-top: 0; }
 
 /* Tablas */
@@ -250,6 +265,20 @@ thead th, thead td { background: var(--marino); color: var(--blanco); font-weigh
   th, td { padding: 0.6rem 0.5rem; font-size: 0.95rem; }
 }
 
+/* Circulares: solo enlaces a los PDF */
+.circulares { list-style: none; margin: 0; padding: 0 !important; }
+.circulares .descarga { margin: 0 0 1rem !important; }
+
+/* Normas de envío de resúmenes */
+.prosa h4 { font-family: var(--sans); font-size: 1.02rem; font-weight: 700; color: var(--marino); margin: 1.6rem 0 0.4rem; }
+.plazo { font-size: 1.1rem; color: var(--marino); }
+.normas a { overflow-wrap: anywhere; }
+.normas ul { margin: 0 0 1.1em; }
+.normas li { padding: 0.15rem 0; }
+.normas .directrices { list-style: none; padding-left: 0 !important; }
+.normas .directrices li { padding: 0.3rem 0 0.3rem 2.4rem; }
+.et { display: inline-block; width: 2.4rem; margin-left: -2.4rem; font-weight: 700; color: var(--marino); font-variant-numeric: tabular-nums; }
+
 /* Descarga */
 .descarga { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin: 0 0 2rem !important; }
 .descarga__info { color: var(--suave); font-size: 0.95rem; }
@@ -258,9 +287,9 @@ thead th, thead td { background: var(--marino); color: var(--blanco); font-weigh
 
 /* ---------- Pie ---------- */
 .pie { background: var(--niebla); border-top: 1px solid var(--hielo); padding-block: 2rem; }
-.pie__logos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.5rem 3rem; }
+.pie__logos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.25rem 2.25rem; }
 .pie__logos li { line-height: 0; }
-.pie__logos img { height: 4.5rem; width: auto; max-width: 100%; mix-blend-mode: multiply; }
+.pie__logos img { height: var(--alto, 4.5rem); width: auto; max-width: 100%; mix-blend-mode: multiply; }
 .pie__texto { margin: 1.5rem 0 0; text-align: center; font-size: 0.875rem; color: var(--suave); }
 
 /* ---------- Impresión ---------- */

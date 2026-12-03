@@ -77,7 +77,10 @@ const out = {};
 // Correcciones editoriales acordadas (se reaplican en cada `pnpm convert`).
 // No se toca el PDF de la 1.ª circular. Se mantiene "bianual" del original.
 const NOMBRES_DRA = new Set(['carolina']);
+// Miembros del comité organizador que se muestran sin "Dr./Dra." por indicación de la organización.
+const SIN_TITULO = new Set(['Luis Ernesto Díez', 'Luis Ernesto Diez']);
 function trato(nombre) {
+  if (SIN_TITULO.has(nombre.trim())) return nombre.trim();
   if (/^Dr[a]?\.?\s/.test(nombre)) return nombre;
   const first = nombre.split(/\s+/)[0].normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   return `${NOMBRES_DRA.has(first) ? 'Dra.' : 'Dr.'} ${nombre}`;
@@ -106,6 +109,11 @@ function aplicarCorrecciones(html) {
   html = html.replace(/(2nd circular<\/strong>: <strong>)noviembre 2026/g, '$1diciembre 2026');
   html = html.replace(/(Envío resúmenes<\/strong> \(abstracts\): <strong>)noviembre 2026/g, '$1diciembre 2026');
   html = html.replace(/(Registro de participación ?<\/strong>\(registration\): <strong>)noviembre 2026/g, '$1diciembre 2026');
+  // Calendario definitivo (mejoras de la organización, diciembre de 2026).
+  html = html.replace(/<li>Habilitación de web: septiembre 2026<\/li>\n?/g, '');
+  html = html.replace(/(Envío resúmenes<\/strong> \(abstracts\): <strong>diciembre 2026<\/strong> – )<strong>enero 2027<\/strong>/g, '$1<strong>28 febrero 2027</strong>');
+  html = html.replace('<li>Aceptación de resúmenes: febrero 2027</li>', '<li>Aceptación de resúmenes: 14 abril 2027</li>');
+  html = html.replace(/(\(registration\): <strong>diciembre 2026<\/strong>) - <strong>marzo 2027<\/strong>/g, '$1 – <strong>25 abril 2027</strong> (pronto pago)');
   html = html.replace(/antes del 25 de abril(?! de 2027)/g, 'antes del 25 de abril de 2027');
   html = html.replace(/después del 25 de abril(?! de 2027)/g, 'después del 25 de abril de 2027');
   html = html.replace(/before 25<sup>th<\/sup> april/gi, 'before 25 April 2027');
@@ -145,30 +153,17 @@ ${n[iEn].html}
 }
 
 // ---------- 03 Circulares ----------
-// Solo el texto de la circular (y el PDF se enlaza en la plantilla).
-// El recuadro de jornadas y la lista de fechas importantes no se incluyen:
-// viven en Bienvenida y en la pestaña Fechas importantes, respectivamente.
+// Solo enlaces a las circulares publicadas (sin texto). El texto de la 1.ª circular ya no se muestra
+// en la web: lo recoge el PDF. Para publicar otra circular, añadir un <li> a esta lista y copiar su PDF a public/docs/.
 {
-  const { nodes } = await toHtml('03_CircularesWeb');
-  const n = nodes.filter((x) => !isBanner(x) && !(x.hasImg && x.text === ''));
-  const iEs = n.findIndex((x) => x.text.startsWith('Siguiendo la tradicional'));
-  const iEn = n.findIndex((x) => x.text.startsWith('In keeping with'));
-  const iLugar = n.findIndex((x) => x.text.startsWith('Lugar de Celebración'));
-  const lugar = n[iLugar + 1];
-  const firma = n.filter((x) => x.text.startsWith('El Comité Organizador') || x.text.startsWith('Santander,')).map((x) => clean(x.text).replace(/,$/, ''));
+  const CIRCULARES = [
+    { etiqueta: 'Descargar la 1ª circular (PDF)', archivo: '01_Circular_IX_IPA_Iberico.pdf', info: '3 páginas · 263 KB' },
+  ];
+  const flecha = '<svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 1.5v9m0 0L4.5 7M8 10.5L11.5 7M2.5 13.5h11" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
   save('circulares', `
-<article class="circular" aria-labelledby="circular-titulo">
-<h2 id="circular-titulo">1<sup>st</sup> Circular</h2>
-<div class="lead" lang="es">${n[iEs].html}</div>
-<section lang="en" aria-labelledby="circular-en"><h3 id="circular-en" class="sr-only">English version</h3>
-${n[iEn].html}
-</section>
-<section aria-labelledby="circ-lugar">
-<h3 id="circ-lugar">Lugar de Celebración <span class="alt" lang="en">/ place</span></h3>
-<p>${innerOf(lugar).replace(/<a href="([^"]+)">[^<]*<\/a>/, '<br><a href="$1">$1</a>')}</p>
-</section>
-<p class="firma">${esc(firma[0])},<br>${esc(firma[1])}</p>
-</article>`);
+<ul class="circulares">
+${CIRCULARES.map((c) => `<li class="descarga"><a class="btn btn--primario" href="/docs/${c.archivo}" download>${flecha}${esc(c.etiqueta)}</a><span class="descarga__info">${esc(c.info)}</span></li>`).join('\n')}
+</ul>`);
 }
 
 // ---------- 04 Comités ----------
@@ -237,7 +232,7 @@ ${res.html}`);
 </section>
 <section aria-labelledby="alojamientos">
 <h2 id="alojamientos">Alojamientos <span class="alt" lang="en">/ accommodations</span></h2>
-<p><strong>Listado de alojamientos posibles</strong></p>
+<p>Libre elección</p>
 </section>
 <section class="aviso" aria-labelledby="advertencia">
 <h2 id="advertencia">Advertencia importante</h2>
@@ -246,17 +241,20 @@ ${res.html}`);
 }
 
 // ---------- 07 Contribuciones y normas ----------
+// Los apartados de comunicaciones/contributions salen del docx. Tópicos, formatos y normas de envío
+// (Instructions.docx) y plantilla de resúmenes (Contribution_template.docx) son texto aprobado por la organización.
 {
   const { nodes } = await toHtml('07_ContribucionesNormas');
   const n = nodes.filter((x) => !isBanner(x));
   const t = (s) => n.findIndex((x) => x.text.startsWith(s));
   const iEn = t('Contributions'), iEs = t('Comunicaciones');
   const en = [n[iEn + 1], n[iEn + 2]], es = [n[iEs + 1], n[iEs + 2]];
-  const tema = n[t('Meter los temas')].text;
-  const iTop = t('Tópicos');
-  const iFmt = t('Formatos resúmenes');
-  const iPos = t('Formatos contribuciones póster');
-  const enlace = (x) => esc(x.text);
+  const PLANTILLA = '/descargas/plantilla-resumenes-ix-ipa-iberico.docx';
+  const LOGO = '/descargas/logo-ix-ipa-iberico.png';
+  const CORREO = 'gomezlendem@unican.es';
+  const correo = `<a href="mailto:${CORREO}">${CORREO}</a>`;
+  const logoEs = `<a href="${LOGO}" download>descárguelo aquí<span class="sr-only"> (logotipo del congreso, PNG)</span></a>`;
+  const logoEn = `<a href="${LOGO}" download>download here<span class="sr-only"> (congress logo, PNG)</span></a>`;
   save('contribuciones', `
 <section aria-labelledby="comunicaciones">
 <h2 id="comunicaciones">Comunicaciones</h2>
@@ -268,18 +266,67 @@ ${en.map((x) => x.html).join('\n')}
 </section>
 <section aria-labelledby="topicos">
 <h2 id="topicos">Tópicos <span class="alt" lang="en">/ topics</span></h2>
-<p>${esc(tema)}</p>
+<p>Temas / tópicos a tratar: permafrost, periglaciarismo de altas latitudes, glaciares rocosos, morfologías y procesos periglaciares actuales, morfologías y procesos periglaciares heredados, técnicas e instrumentación, criosfera.</p>
 </section>
 <section aria-labelledby="formatos">
 <h2 id="formatos">Formatos resúmenes <span class="alt" lang="en">/ abstracts</span></h2>
-<p>${enlace(n[iFmt + 1])}</p>
-<h3>Formatos contribuciones póster <span class="alt" lang="en">/ poster contributions</span></h3>
-<p>${enlace(n[iPos + 1])}</p>
+<p>Los resúmenes se ajustarán a la plantilla especificada: <a href="${PLANTILLA}" download>plantilla resúmenes / <span lang="en">template abstracts</span></a> (Word, .docx).</p>
+<h3>Formatos contribuciones <span class="alt" lang="en">/ contributions</span></h3>
+<p>Las contribuciones se ajustarán a la plantilla especificada: <a href="#instrucciones">instrucciones contribuciones / <span lang="en">instructions</span></a>.</p>
+</section>
+<section class="normas" id="instrucciones" lang="es" aria-labelledby="normas-es">
+<h2 id="normas-es">Normas establecidas para el envío de resúmenes</h2>
+<p class="plazo"><strong><em>Hasta el 28 de febrero de 2027</em></strong></p>
+<p>Una vez te hayas registrado, puedes enviarnos el resumen de tu aportación por email (<strong>cada autor puede enviar un máximo de dos resúmenes como primer autor</strong>) a ${correo}</p>
+<p>Se solicita a los participantes registrados que envíen sus trabajos en formato Word (.doc o .docx) utilizando la <a href="${PLANTILLA}" download><strong>plantilla oficial</strong></a> proporcionada.</p>
+<ul>
+<li><strong>Asunto</strong>: <strong><em>Contribución al IX Congreso Ibérico Permafrost</em></strong></li>
+<li>El <strong>cuerpo del mensaje</strong> deberá indicar: <strong><em>título</em></strong>, <strong><em>autores</em></strong> y <strong><em>modalidad</em></strong> (oral o póster)</li>
+<li><strong>Adjunte</strong> la contribución (archivo de Word) según la <a href="${PLANTILLA}" download><strong><em>plantilla</em></strong></a>.</li>
+</ul>
+<p>Será responsabilidad del autor que envíe la contribución llevar la presentación al congreso.</p>
+<p>Para más información no dude en contactarnos.</p>
+<h3>Directrices para cada tipo de contribución</h3>
+<h4>Presentaciones orales</h4>
+<ul class="directrices">
+<li><span class="et">a1)</span> Es obligatorio que el logotipo del congreso (${logoEs}), el lugar y la fecha aparezcan al inicio de su presentación.</li>
+<li><span class="et">a2)</span> La duración de las <strong>presentaciones orales</strong> probablemente estará limitada a <strong>10 minutos</strong>, seguidos de 2 minutos para preguntas.</li>
+</ul>
+<h4>Pósteres</h4>
+<ul class="directrices">
+<li><span class="et">b1)</span> Dimensiones de un póster vertical tamaño A0 (84 x 119 cm; 33,1 x 46,8 pulgadas).</li>
+<li><span class="et">b2)</span> Es obligatorio que aparezca el logotipo del congreso (${logoEs}).</li>
+</ul>
+</section>
+<section class="normas" lang="en" aria-labelledby="normas-en">
+<h2 id="normas-en">Rules for abstract submissions</h2>
+<p class="plazo"><strong><em>Until February 28th, 2027</em></strong></p>
+<p>Once you have registered, you can send us the abstract of your contribution by email (<strong>each author may submit a maximum of two abstracts as the first author</strong>) to ${correo}</p>
+<p>Registered participants are requested to submit their papers in Word format (.doc or .docx) using the <a href="${PLANTILLA}" download><strong>official template</strong></a> provided.</p>
+<ul>
+<li><strong>Subject</strong>: <strong><em>Contribución al IX Congreso Ibérico Permafrost</em></strong></li>
+<li>The body of the <strong>message</strong> will indicate: <strong><em>title</em></strong>, <strong><em>authors</em></strong>, <strong><em>modality</em></strong> (oral or poster)</li>
+<li><strong>Attach</strong> the contribution (Word file) according to the <a href="${PLANTILLA}" download>template</a>.</li>
+</ul>
+<p>It will be the responsibility of the author submitting the contribution to bring the presentation to the congress.</p>
+<p>For further information or inquiries, please do not hesitate to contact us.</p>
+<h3>Guidelines for each type of contribution</h3>
+<h4>Oral presentations</h4>
+<ul class="directrices">
+<li><span class="et">a1)</span> It is mandatory that the logo of the congress (${logoEn}), place and date appear at the beginning of your presentation.</li>
+<li><span class="et">a2)</span> Duration of <strong>oral presentations</strong> likely limited to <strong>10 minutes</strong> followed by 2 minutes for questions.</li>
+</ul>
+<h4>Posters</h4>
+<ul class="directrices">
+<li><span class="et">b1)</span> According to dimensions of A0-sized portrait (i.e., up to 84 cm wide by 119 cm tall, 33.1 inches wide by 46.8 inches tall)</li>
+<li><span class="et">b2)</span> It is mandatory that the logo of the congress appears (${logoEn}).</li>
+</ul>
 </section>`);
-  console.log('07 notas:', { iTop, iFmt, iPos });
 }
 
 // ---------- 08 Inscripciones ----------
+// La tabla de cuotas sale del docx. Qué incluye el precio, reembolsos y enlace al formulario son texto
+// aprobado por la organización; la cena y la salida de campo ya no tienen inscripción aparte.
 {
   const { $, nodes } = await toHtml('08_Inscripciones');
   const tableEl = nodes.find((x) => x.tag === 'table');
@@ -289,14 +336,7 @@ ${en.map((x) => x.html).join('\n')}
   const head = rows[0].slice(1), body = rows.slice(1);
   const th = (lines) => lines.map((l, i) => (i === 0 ? `<strong>${esc(l)}</strong>` : `<span class="nota">${esc(l)}</span>`)).join('<br>');
   const rowHtml = (r) => `<tr><th scope="row">${r[0].map(esc).join(' ')}</th><td>${esc(r[1][0])}</td><td>${esc(r[2][0])}</td></tr>`;
-  const blocks = nodes.filter((x) => x.tag === 'ul' || (x.tag === 'p' && x.html.startsWith('<p><strong>') && /^(FORMULARIO|INSCRIPCIÓN)/.test(x.text)));
-  let secs = '';
-  for (let i = 0; i < blocks.length; i += 2) {
-    const $u = cheerio.load(blocks[i + 1].html, null, false);
-    const items = $u('li').toArray().map((li) => clean($u(li).text()));
-    const titulo = blocks[i].text.toLocaleLowerCase('es').replace(/^\w/, (c) => c.toLocaleUpperCase('es'));
-    secs += `<section class="tramite" aria-labelledby="t${i / 2}">\n<h3 id="t${i / 2}">${esc(titulo)}</h3>\n<ul>\n${items.map((x) => `<li>${esc(x)}</li>`).join('\n')}\n</ul>\n</section>\n`;
-  }
+  const FORMULARIO = 'https://www.fltq.com/congresos/CONIPA-27.html';
   save('inscripciones', `
 <section aria-label="Cuotas de inscripción">
 <div class="tabla-wrap">
@@ -309,7 +349,38 @@ ${body.map(rowHtml).join('\n')}
 </table>
 </div>
 </section>
-${secs}`);
+<section class="tramite" lang="es" aria-labelledby="incluye-es">
+<h2 id="incluye-es">El precio incluye</h2>
+<ul>
+<li>Acreditación para asistir a todas las actividades del congreso y presentar comunicaciones en las sesiones</li>
+<li>Documentación del congreso (actas, programa)</li>
+<li>Certificados de asistencia y presentación de comunicaciones</li>
+<li>Participación en las salidas de campo</li>
+<li>Café de pausas</li>
+<li>Cena de clausura</li>
+</ul>
+<h2 id="reembolsos-es">Reembolsos</h2>
+<p>En caso de baja del congreso, se podrá reembolsar el importe total de la inscripción antes del 16 de mayo y el 50&nbsp;% del importe entre el 17 de mayo y el 1 de junio. No se realizarán reembolsos después del 1 de junio.</p>
+</section>
+<section class="tramite" lang="en" aria-labelledby="incluye-en">
+<h2 id="incluye-en">The price includes</h2>
+<ul>
+<li>Accreditation to attend all congress activities and present papers in the sessions</li>
+<li>Congress materials (proceedings, program)</li>
+<li>Certificates of attendance and presentation of papers</li>
+<li>Participation in field trips</li>
+<li>Coffee breaks</li>
+<li>Closing dinner</li>
+</ul>
+<h2 id="reembolsos-en">Refunds</h2>
+<p>In case of cancellation, the full registration fee will be refunded before May 16th, and 50% of the fee will be refunded between May 17th and June 1st. No refunds will be issued after June 1st.</p>
+</section>
+<section class="tramite" aria-labelledby="t0">
+<h2 id="t0">Formulario de inscripción</h2>
+<ul>
+<li>La inscripción debe realizarse desde la página web: <a href="${FORMULARIO}">Enlace al formulario de Torres Quevedo</a></li>
+</ul>
+</section>`);
 }
 
 // ---------- 09 Colaboradores y patrocinadores ----------
@@ -329,11 +400,14 @@ ${secs}`);
 }
 
 // ---------- 10 Programa ----------
+// Programa preliminar (Programa.docx): una tabla por jornada, columnas Horas | Actividad.
 {
   const { nodes } = await toHtml('10_ProgramaWeb');
   const tables = nodes.filter((x) => x.tag === 'table' && x.text !== '');
+  // Horas con dos cifras ("8:00 – 09:15" -> "08:00 – 09:15")
+  const horas = (s) => s.replace(/\b(\d{1,2}):(\d{2})\b/g, (_, h, m) => `${h.padStart(2, '0')}:${m}`);
   let html = `<section aria-labelledby="prog">\n<h2 id="prog">Programa preliminar <span class="alt" lang="en">/ program</span></h2>\n`;
-  for (const [k, tb] of tables.entries()) {
+  for (const tb of tables) {
     const $t = cheerio.load(tb.html, null, false);
     const trs = $t('tr').toArray();
     const capRaw = clean($t(trs[0]).text()).toLocaleLowerCase('es');
@@ -344,15 +418,30 @@ ${secs}`);
       return { attrs, inner };
     };
     let rowsHtml = '';
+    let anterior = 0; // numeración de las sesiones de comunicaciones
+    let cols = 2;
     for (const tr of trs.slice(2)) {
       const tds = $t(tr).children('td').toArray().map(cell);
-      const isFirst = tds.length === 3 || (tds[0] && /^\d/.test(clean($t(tr).children('td').first().text())));
-      rowsHtml += '<tr>' + tds.map((c, i) => (i === 0 && isFirst ? `<th scope="row"${c.attrs}>${c.inner}</th>` : `<td${c.attrs}>${c.inner}</td>`)).join('') + '</tr>\n';
+      if (tds.every((c) => c.inner === '')) continue; // fila separadora vacía
+      cols = Math.max(cols, tds.length);
+      const isFirst = tds[0] && /^\d/.test(clean($t(tr).children('td').first().text()));
+      rowsHtml += '<tr>' + tds.map((c, i) => {
+        let inner = c.inner;
+        if (i === 0 && isFirst) inner = horas(inner);
+        const m = i > 0 && inner.match(/^SESIÓN COMUNICACIONES (\d+)$/);
+        if (m) {
+          let num = Number(m[1]);
+          if (num <= anterior) { num = anterior + 1; console.warn(`! Programa: sesión repetida en "${cap}", se numera como ${num}`); }
+          anterior = num;
+          inner = `SESIÓN COMUNICACIONES ${num}`;
+        }
+        return i === 0 && isFirst ? `<th scope="row"${c.attrs}>${inner}</th>` : `<td${c.attrs}>${inner}</td>`;
+      }).join('') + '</tr>\n';
     }
     html += `<div class="tabla-wrap">
 <table class="programa">
 <caption>${esc(cap)}</caption>
-<thead><tr><th scope="col">Horas</th><th scope="col" colspan="2">Actividad</th></tr></thead>
+<thead><tr><th scope="col">Horas</th><th scope="col"${cols > 2 ? ` colspan="${cols - 1}"` : ''}>Actividad</th></tr></thead>
 <tbody>
 ${rowsHtml}</tbody>
 </table>

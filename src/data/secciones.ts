@@ -7,12 +7,12 @@ export interface Seccion {
 }
 
 export const secciones: Seccion[] = [
-  { slug: 'circulares', etiqueta: 'Circulares', contenido: 'circulares', descripcion: 'Circulares del IX Congreso Ibérico de la International Permafrost Association, con descarga en PDF.' },
+  { slug: 'circulares', etiqueta: 'Circulares', contenido: 'circulares', descripcion: 'Circulares del IX Congreso Ibérico de la International Permafrost Association, en PDF.' },
   { slug: 'comites', etiqueta: 'Comités', contenido: 'comites', descripcion: 'Comité organizador y comité científico del IX Congreso Ibérico de la IPA.' },
   { slug: 'fechas-importantes', etiqueta: 'Fechas importantes', contenido: 'fechas', descripcion: 'Calendario de circulares, envío y aceptación de resúmenes e inscripción.' },
   { slug: 'informacion-general', etiqueta: 'Información general', contenido: 'informacion-general', descripcion: 'Lugar de celebración y alojamiento en Potes (Cantabria).' },
-  { slug: 'contribuciones-y-normas', etiqueta: 'Contribuciones y normas', contenido: 'contribuciones', descripcion: 'Comunicaciones orales y pósteres: idiomas, evaluación, tópicos y formatos.' },
-  { slug: 'inscripciones', etiqueta: 'Inscripciones', contenido: 'inscripciones', descripcion: 'Cuotas y formularios de inscripción al congreso, la cena y la salida de campo.' },
+  { slug: 'contribuciones-y-normas', etiqueta: 'Contribuciones y normas', contenido: 'contribuciones', descripcion: 'Comunicaciones orales y pósteres: idiomas, evaluación, tópicos, plantilla y normas de envío de resúmenes.' },
+  { slug: 'inscripciones', etiqueta: 'Inscripciones', contenido: 'inscripciones', descripcion: 'Cuotas, qué incluye la inscripción, reembolsos y formulario de inscripción al congreso.' },
   { slug: 'colaboradores-y-patrocinadores', etiqueta: 'Colaboradores y patrocinadores', contenido: 'colaboradores', descripcion: 'Entidades colaboradoras y patrocinadoras del congreso.' },
   { slug: 'programa', etiqueta: 'Programa', contenido: 'programa', descripcion: 'Programa preliminar del congreso, jornada a jornada.' },
 ];

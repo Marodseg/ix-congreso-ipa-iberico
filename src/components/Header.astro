@@ -4,7 +4,7 @@ const base = import.meta.env.BASE_URL;
 ---
 <header class="cabecera">
   <div class="contenedor">
-    <a class="cabecera__fila" href={base} aria-label="IX IPA-Ibérico: ir a la página de bienvenida">
+    <a class="cabecera__fila" href={base}>
       <span class="cabecera__logo">
         <img src={`${base}img/logos/congreso.webp`} width="316" height="360" alt="" fetchpriority="high" decoding="async" />
       </span>
@@ -13,7 +13,7 @@ const base = import.meta.env.BASE_URL;
           <span class="titulo__1">{portada.linea1}</span>
           <span class="titulo__2" lang="en">{portada.linea2}</span>
         </p>
-        <p class="cabecera__meta">{portada.lugar}<span aria-hidden="true" class="sep"></span><span class="sr-only">, </span>{portada.fechas}</p>
+        <p class="cabecera__meta">{portada.lugar}<span aria-hidden="true" class="sep"></span><span class="sr-only">, </span>{portada.fechas}<span class="sr-only">. Ir a la página de bienvenida</span></p>
       </div>
     </a>
   </div>
