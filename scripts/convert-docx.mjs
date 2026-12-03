@@ -50,7 +50,7 @@ function resumenJornadas(nodes) {
   const days = [
     { day: 'Lunes 28 junio', items: ['Registro', 'Apertura', 'Presentaciones'] },
     { day: 'Martes 29 junio', items: ['Presentaciones', 'Clausura', 'Cena congreso'] },
-    { day: 'Miércoles 30 junio', items: ['Salida de campo –', 'Picos de Europa'] },
+    { day: 'Miércoles 30 junio', items: ['Salida de campo: Picos de Europa'] },
   ];
   // Verificación contra el texto original
   const flat = nodes.slice(i, endIdx + 1).map((n) => n.text.replace(/^\s+/, '')).join('|').replace(/\s+/g, ' ');
@@ -88,6 +88,7 @@ function trato(nombre) {
 
 function aplicarCorrecciones(html) {
   const pares = [
+    ['congress of International Permafrost Association', 'congress of the International Permafrost Association'],
     ['Spainish', 'Spanish'],
     ['Portuuese', 'Portuguese'],
     ['specialists researchers', 'specialist researchers'],

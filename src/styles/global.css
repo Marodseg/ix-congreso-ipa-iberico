@@ -110,7 +110,7 @@ a.cabecera__fila:hover .titulo__2 { color: var(--enlace); }
 }
 
 .lateral__boton {
-  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; text-align: left;
+  width: 100%; display: none; align-items: center; justify-content: space-between; gap: 1rem; text-align: left;
   min-height: 3.25rem; padding: 0.55rem 1rem; font: inherit; color: var(--marino); background: var(--niebla);
   border: 1px solid var(--hielo); border-radius: 2px; cursor: pointer;
 }
@@ -130,6 +130,9 @@ button[hidden], .carrusel__barra[hidden] { display: none !important; }
 .menu a[aria-current='page'] { background: var(--niebla); color: var(--marino); font-weight: 700; box-shadow: inset 4px 0 0 var(--marino); }
 .menu a:focus-visible { outline-offset: -3px; }
 @media (max-width: 59.99rem) {
+  /* Con JavaScript el botón y el menú plegado se muestran desde el primer pintado (evita saltos de maquetación). */
+  .js .lateral__boton { display: flex; }
+  .js .lateral__boton[aria-expanded='false'] + .menu { display: none; }
   .menu { margin-top: 0.4rem; border: 1px solid var(--hielo); }
   .menu li:first-child { border-top: 0; }
 }

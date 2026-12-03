@@ -7,7 +7,7 @@ const items = [{ slug: '', etiqueta: 'Bienvenida' }, ...secciones];
 const etiquetaActual = items.find((s) => s.slug === (actual ?? ''))?.etiqueta ?? 'Bienvenida';
 ---
 <div class="lateral" data-lateral>
-  <button type="button" class="lateral__boton" aria-expanded="false" aria-controls="menu-secciones" hidden data-lateral-boton>
+  <button type="button" class="lateral__boton" aria-expanded="false" aria-controls="menu-secciones" data-lateral-boton>
     <span class="lateral__boton-texto"><span class="lateral__boton-pre">Secciones</span><span class="lateral__boton-actual">{etiquetaActual}</span></span>
     <svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2.5 5.5L8 11l5.5-5.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
   </button>
@@ -33,8 +33,7 @@ const etiquetaActual = items.find((s) => s.slug === (actual ?? ''))?.etiqueta ??
       sync();
     };
     const sync = () => {
-      boton.hidden = !mq.matches;
-      menu.hidden = mq.matches && boton.getAttribute('aria-expanded') !== 'true';
+            menu.hidden = mq.matches && boton.getAttribute('aria-expanded') !== 'true';
     };
     boton.addEventListener('click', () => {
       const open = boton.getAttribute('aria-expanded') === 'true';
