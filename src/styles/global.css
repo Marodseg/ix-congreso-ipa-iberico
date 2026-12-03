@@ -1,6 +1,6 @@
 /* Paleta muestreada del logotipo del congreso (tonos azules, pardo del suelo helado).
    Contrastes calculados sobre blanco / --niebla (WCAG 2.2):
-   --tinta 13.8:1 · --marino 9.7:1 · --enlace 7.4:1 · --acero 6.0:1 · --suave 5.5:1 · --tierra 5.3:1 */
+   --tinta 13.8:1, --marino 9.7:1, --enlace 7.4:1, --acero 6.0:1, --suave 5.5:1, --tierra 5.3:1 */
 :root {
   --tinta: #1c2f3b;      /* texto: derivado del azul oscuro del rótulo */
   --marino: #284858;     /* títulos, botones, cabeceras de tabla */

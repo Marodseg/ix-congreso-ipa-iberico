@@ -13,9 +13,9 @@ interface Props {
   inicio?: boolean;
 }
 const { titulo, descripcion, slug, inicio = false } = Astro.props;
-const sitio = 'IX Congreso Ibérico de la IPA · Potes 2027';
+const sitio = 'IX Congreso Ibérico de la IPA, Potes 2027';
 const base = import.meta.env.BASE_URL;
-const titleTag = inicio ? `${sitio}` : `${titulo} · ${sitio}`;
+const titleTag = inicio ? `${sitio}` : `${titulo}: ${sitio}`;
 ---
 <!doctype html>
 <html lang="es">
