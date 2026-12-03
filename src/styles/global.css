@@ -62,7 +62,7 @@ a.cabecera__fila:hover .titulo__2 { color: var(--enlace); }
   margin: 0.6rem 0 0; font-size: clamp(0.8rem, 1.6vw, 0.95rem); letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--suave); font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem;
 }
-.cabecera__meta .sep { width: 1.5rem; height: 2px; background: var(--tierra); display: inline-block; }
+.cabecera__meta .sep { width: 1.75rem; height: 1px; display: inline-block; }
 
 /* ---------- Carrusel ---------- */
 .carrusel { max-width: var(--ancho); margin: 1.25rem auto 0; padding-inline: 1.25rem; }
@@ -245,6 +245,7 @@ button[hidden], .carrusel__barra[hidden] { display: none !important; }
 /* Inscripciones */
 .tramite h2, .tramite h3 { font-family: var(--sans); font-size: 1.05rem; letter-spacing: 0.01em; font-weight: 700; color: var(--marino); margin-top: 2rem; }
 .tramite ul { margin-top: 0; }
+.prosa > section[aria-label="Cuotas de inscripción"] + section.tramite { margin-top: 0; padding-top: 0; border-top: 0; }
 
 /* Tablas */
 .tabla-wrap { overflow-x: auto; margin: 0 0 2rem; }
