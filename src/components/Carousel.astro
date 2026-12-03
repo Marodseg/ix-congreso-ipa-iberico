@@ -8,7 +8,7 @@ const sizes = '(min-width: 1240px) 1200px, 100vw';
     <div class="carrusel__pista" id="carrusel-pista" aria-live="off" data-pista>
       {diapositivas.map((d, i) => (
         <div
-          class={`carrusel__slide${i === 0 ? ' is-active' : ''}`}
+          class={`carrusel__slide${i === 0 ? ' is-active' : ''}${d.grafico ? ' carrusel__slide--grafico' : ''}`}
           role="group"
           aria-roledescription="diapositiva"
           aria-label={`${i + 1} de ${total}`}
@@ -87,7 +87,7 @@ const sizes = '(min-width: 1240px) 1200px, 100vw';
     };
 
     const render = () => {
-      toggle.setAttribute('aria-label', playing ? 'Pausar el carrusel' : 'Reanudar el carrusel');
+      toggle.setAttribute('aria-label', playing ? 'Pausar el carrusel' : 'Reproducir el carrusel');
       toggleTexto.textContent = playing ? 'Pausar' : 'Reproducir';
       icoPausa.toggleAttribute('hidden', !playing);
       icoPlay.toggleAttribute('hidden', playing);

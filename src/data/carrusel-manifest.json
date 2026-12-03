@@ -2,6 +2,7 @@
   {
     "id": "01",
     "original": "11040578_817067961664134_9020207271914185264_o.jpg",
+    "tipo": "foto",
     "width": 2048,
     "height": 1536,
     "files": [
@@ -26,6 +27,7 @@
   {
     "id": "02",
     "original": "11187137_817068071664123_797830806343049633_o.jpg",
+    "tipo": "foto",
     "width": 2048,
     "height": 1365,
     "files": [
@@ -49,9 +51,10 @@
   },
   {
     "id": "03",
-    "original": "20260826_145709_GR_Argualas.jpg",
-    "width": 7536,
-    "height": 3520,
+    "original": "20260829_155921.jpg",
+    "tipo": "foto",
+    "width": 2560,
+    "height": 1184,
     "files": [
       {
         "width": 480,
@@ -73,9 +76,10 @@
   },
   {
     "id": "04",
-    "original": "20260829_155921.jpg",
-    "width": 2560,
-    "height": 1184,
+    "original": "IMG-20260826-WA0034.jpg",
+    "tipo": "foto",
+    "width": 2048,
+    "height": 1536,
     "files": [
       {
         "width": 480,
@@ -97,9 +101,10 @@
   },
   {
     "id": "05",
-    "original": "IMG-20260826-WA0013.jpg",
-    "width": 1920,
-    "height": 1080,
+    "original": "IMG_20160321_110524_.jpg",
+    "tipo": "foto",
+    "width": 1408,
+    "height": 400,
     "files": [
       {
         "width": 480,
@@ -112,18 +117,15 @@
       {
         "width": 1200,
         "file": "05-1200.webp"
-      },
-      {
-        "width": 1800,
-        "file": "05-1800.webp"
       }
     ]
   },
   {
     "id": "06",
-    "original": "IMG-20260826-WA0034.jpg",
-    "width": 2048,
-    "height": 1536,
+    "original": "IMG_20160321_110548.jpg",
+    "tipo": "foto",
+    "width": 2128,
+    "height": 560,
     "files": [
       {
         "width": 480,
@@ -145,9 +147,10 @@
   },
   {
     "id": "07",
-    "original": "IMG-20260826-WA0037.jpg",
-    "width": 1640,
-    "height": 1232,
+    "original": "IMG_20160321_151634_.jpg",
+    "tipo": "foto",
+    "width": 3264,
+    "height": 2448,
     "files": [
       {
         "width": 480,
@@ -160,14 +163,19 @@
       {
         "width": 1200,
         "file": "07-1200.webp"
+      },
+      {
+        "width": 1800,
+        "file": "07-1800.webp"
       }
     ]
   },
   {
     "id": "08",
-    "original": "IMG-20260827-WA0051.jpg",
-    "width": 1600,
-    "height": 738,
+    "original": "Picos-2012-H9-09.jpg",
+    "tipo": "foto",
+    "width": 1806,
+    "height": 1200,
     "files": [
       {
         "width": 480,
@@ -180,118 +188,156 @@
       {
         "width": 1200,
         "file": "08-1200.webp"
-      }
-    ]
-  },
-  {
-    "id": "09",
-    "original": "IMG-20260829-WA0032.jpg",
-    "width": 1750,
-    "height": 398,
-    "files": [
-      {
-        "width": 480,
-        "file": "09-480.webp"
-      },
-      {
-        "width": 800,
-        "file": "09-800.webp"
-      },
-      {
-        "width": 1200,
-        "file": "09-1200.webp"
-      }
-    ]
-  },
-  {
-    "id": "10",
-    "original": "IMG_20160321_110524_.jpg",
-    "width": 1408,
-    "height": 400,
-    "files": [
-      {
-        "width": 480,
-        "file": "10-480.webp"
-      },
-      {
-        "width": 800,
-        "file": "10-800.webp"
-      },
-      {
-        "width": 1200,
-        "file": "10-1200.webp"
-      }
-    ]
-  },
-  {
-    "id": "11",
-    "original": "IMG_20160321_110548.jpg",
-    "width": 2128,
-    "height": 560,
-    "files": [
-      {
-        "width": 480,
-        "file": "11-480.webp"
-      },
-      {
-        "width": 800,
-        "file": "11-800.webp"
-      },
-      {
-        "width": 1200,
-        "file": "11-1200.webp"
       },
       {
         "width": 1800,
-        "file": "11-1800.webp"
+        "file": "08-1800.webp"
       }
     ]
   },
   {
-    "id": "12",
-    "original": "IMG_20160321_151634_.jpg",
-    "width": 3264,
-    "height": 2448,
+    "id": "g01",
+    "original": "01.png",
+    "tipo": "grafico",
+    "width": 1929,
+    "height": 1692,
     "files": [
       {
         "width": 480,
-        "file": "12-480.webp"
+        "file": "g01-480.webp"
       },
       {
         "width": 800,
-        "file": "12-800.webp"
+        "file": "g01-800.webp"
       },
       {
         "width": 1200,
-        "file": "12-1200.webp"
+        "file": "g01-1200.webp"
       },
       {
         "width": 1800,
-        "file": "12-1800.webp"
+        "file": "g01-1800.webp"
       }
     ]
   },
   {
-    "id": "13",
-    "original": "Picos-2012-H9-09.jpg",
-    "width": 1806,
-    "height": 1200,
+    "id": "g02",
+    "original": "02.png",
+    "tipo": "grafico",
+    "width": 1332,
+    "height": 958,
     "files": [
       {
         "width": 480,
-        "file": "13-480.webp"
+        "file": "g02-480.webp"
       },
       {
         "width": 800,
-        "file": "13-800.webp"
+        "file": "g02-800.webp"
       },
       {
         "width": 1200,
-        "file": "13-1200.webp"
+        "file": "g02-1200.webp"
+      },
+      {
+        "width": 1332,
+        "file": "g02-1332.webp"
+      }
+    ]
+  },
+  {
+    "id": "g03",
+    "original": "03.png",
+    "tipo": "grafico",
+    "width": 2143,
+    "height": 1132,
+    "files": [
+      {
+        "width": 480,
+        "file": "g03-480.webp"
+      },
+      {
+        "width": 800,
+        "file": "g03-800.webp"
+      },
+      {
+        "width": 1200,
+        "file": "g03-1200.webp"
       },
       {
         "width": 1800,
-        "file": "13-1800.webp"
+        "file": "g03-1800.webp"
+      }
+    ]
+  },
+  {
+    "id": "g04",
+    "original": "04.png",
+    "tipo": "grafico",
+    "width": 846,
+    "height": 1395,
+    "files": [
+      {
+        "width": 480,
+        "file": "g04-480.webp"
+      },
+      {
+        "width": 800,
+        "file": "g04-800.webp"
+      },
+      {
+        "width": 846,
+        "file": "g04-846.webp"
+      }
+    ]
+  },
+  {
+    "id": "g05",
+    "original": "05.png",
+    "tipo": "grafico",
+    "width": 1738,
+    "height": 1911,
+    "files": [
+      {
+        "width": 480,
+        "file": "g05-480.webp"
+      },
+      {
+        "width": 800,
+        "file": "g05-800.webp"
+      },
+      {
+        "width": 1200,
+        "file": "g05-1200.webp"
+      },
+      {
+        "width": 1738,
+        "file": "g05-1738.webp"
+      }
+    ]
+  },
+  {
+    "id": "g06",
+    "original": "06.png",
+    "tipo": "grafico",
+    "width": 1671,
+    "height": 1809,
+    "files": [
+      {
+        "width": 480,
+        "file": "g06-480.webp"
+      },
+      {
+        "width": 800,
+        "file": "g06-800.webp"
+      },
+      {
+        "width": 1200,
+        "file": "g06-1200.webp"
+      },
+      {
+        "width": 1671,
+        "file": "g06-1671.webp"
       }
     ]
   }

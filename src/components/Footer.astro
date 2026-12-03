@@ -1,9 +1,12 @@
 ---
 const base = import.meta.env.BASE_URL;
+// "alto" es la altura mostrada (en rem); el ancho se calcula con la proporción de cada imagen.
 const logos = [
-  { file: 'congreso', w: 316, h: 360, alt: 'Logotipo del IX IPA-Ibérico' },
-  { file: 'estudios-lebaniegos', w: 443, h: 200, alt: 'Centro de Estudios Lebaniegos' },
-  { file: 'gobierno-cantabria', w: 296, h: 200, alt: 'Gobierno de Cantabria. Consejería de Cultura, Turismo y Deporte' },
+  { file: 'congreso', w: 316, h: 360, alto: 4.25, alt: 'Logotipo del IX IPA-Ibérico' },
+  { file: 'estudios-lebaniegos', w: 531, h: 240, alto: 3.75, alt: 'Centro de Estudios Lebaniegos' },
+  { file: 'universidad-cantabria', w: 1280, h: 208, alto: 2.75, alt: 'Universidad de Cantabria' },
+  { file: 'departamento-geografia-uc', w: 1466, h: 224, alto: 3, alt: 'Departamento de Geografía, Urbanismo y Ordenación del Territorio de la Universidad de Cantabria' },
+  { file: 'fundacion-torres-quevedo', w: 370, h: 100, alto: 2.75, alt: 'Fundación Leonardo Torres Quevedo' },
 ];
 ---
 <footer class="pie">
@@ -12,7 +15,7 @@ const logos = [
     <ul class="pie__logos">
       {logos.map((l) => (
         <li>
-          <img src={`${base}img/logos/${l.file}.webp`} width={l.w} height={l.h} alt={l.alt} loading="lazy" decoding="async" />
+          <img src={`${base}img/logos/${l.file}.webp`} width={l.w} height={l.h} alt={l.alt} style={`--alto:${l.alto}rem`} loading="lazy" decoding="async" />
         </li>
       ))}
     </ul>
