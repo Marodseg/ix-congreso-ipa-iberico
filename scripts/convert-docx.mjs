@@ -196,6 +196,8 @@ ${CIRCULARES.map((c) => `<li class="descarga"><a class="btn btn--primario" href=
       html += `<li><span class="persona">${esc(nombre)}</span> <span class="centro">${esc(m[2])}</span></li>\n`;
     }
   }
+  // Incorporaciones al comité científico posteriores al docx (por indicación de la organización).
+  html += '<li><span class="persona">Dr. Miguel Ramos</span> <span class="centro">Universidad de Alcalá</span></li>\n';
   html += '</ul>\n</section>';
   save('comites', html);
 }

@@ -68,7 +68,34 @@ if (fotos) {
   fs.mkdirSync('src/data', { recursive: true });
   fs.writeFileSync('src/data/carrusel-manifest.json', JSON.stringify(manifest, null, 2) + '\n');
 } else {
-  console.log('Sin carpeta de fotografías: se actualizan solo los logotipos. Para el carrusel, pase la ruta a la carpeta de JPG.');
+  console.log('Sin carpeta de fotografías: se actualizan solo los logotipos y las fotografías de source/carrusel/. Para el resto del carrusel, pase la ruta a la carpeta de JPG.');
+}
+
+// 1b) Fotografías añadidas después (source/carrusel/): se procesan siempre y se añaden al manifiesto
+// con identificadores x01, x02… Su orden y texto alternativo están en src/data/carrusel.ts.
+{
+  const dir = 'source/carrusel';
+  const manifestPath = 'src/data/carrusel-manifest.json';
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')).filter((m) => !/^x\d/.test(m.id));
+  const jpgs = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /\.jpe?g$/i.test(f)).sort() : [];
+  for (const [i, f] of jpgs.entries()) {
+    const id = `x${String(i + 1).padStart(2, '0')}`;
+    const src = path.join(dir, f);
+    const meta = await sharp(src, { failOn: 'none' }).rotate().metadata();
+    const w0 = meta.autoOrient?.width ?? meta.width;
+    const h0 = meta.autoOrient?.height ?? meta.height;
+    const files = [];
+    for (const w of [480, 800, 1200, 1800]) {
+      const width = Math.min(w, w0); // si la foto es pequeña, el último tamaño es el original
+      if (files.some((x) => x.width === width)) break;
+      const file = `${id}-${width}.webp`;
+      await sharp(src, { failOn: 'none' }).rotate().resize({ width }).webp({ quality: 74, effort: 5 }).toFile(`${out}/carrusel/${file}`);
+      files.push({ width, file });
+    }
+    manifest.push({ id, original: f, tipo: 'foto', width: w0, height: h0, files });
+    console.log(f, '->', files.map((x) => x.width).join('/'));
+  }
+  fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
 }
 
 // 2) Logos del pie (recorte de márgenes; el del congreso se normaliza a blanco puro).

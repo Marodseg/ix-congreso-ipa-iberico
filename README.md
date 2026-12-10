@@ -28,7 +28,7 @@ Otras órdenes:
 | `pnpm preview` | Sirve el contenido de `dist/` en local |
 | `pnpm convert` | Regenera el HTML de `src/content/` a partir de los documentos Word de `source/docx/` |
 | `pnpm images` | Actualiza los logotipos de `public/img/logos/` y `public/img/colaboradores/` a partir de `source/logos/` |
-| `pnpm images "<carpeta>"` | Además, genera el carrusel a partir de las fotografías (JPG) y los gráficos (PNG) de esa carpeta |
+| `pnpm images "<carpeta>"` | Además, genera el carrusel a partir de las fotografías (JPG) y los gráficos (PNG) de esa carpeta. Las fotografías de `source/carrusel/`, añadidas más tarde, se procesan siempre |
 | `pnpm share-image` | Regenera `public/img/compartir.jpg`, la imagen que se ve al compartir un enlace de la web, a partir de `source/compartir/compartir.html` (necesita Chrome) |
 
 `pnpm convert` vuelve a escribir los archivos de `src/content/`. Las correcciones editoriales acordadas con la organización (erratas, fechas, textos de Circulares, Contribuciones e Inscripciones, etc.) están en `scripts/convert-docx.mjs` y se reaplican en cada ejecución. Si ha editado esos HTML a mano, revise el resultado antes de conservarlo.
@@ -38,6 +38,7 @@ Otras órdenes:
 ```
 source/docx/       Documentos de origen (una carpeta por sección)
 source/logos/      Logotipos del pie, de la cabecera y de los colaboradores
+source/carrusel/   Fotografías del carrusel añadidas más tarde (diciembre de 2026)
 scripts/           Conversión de documentos e imágenes
 src/content/       HTML de cada sección
 src/data/          Menú, título de portada y datos del carrusel

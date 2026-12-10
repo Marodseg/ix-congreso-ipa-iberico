@@ -10,6 +10,9 @@ const meta: Record<string, { alt: string; pos?: string; grafico?: boolean }> = {
   'IMG_20160321_110548.jpg': { alt: 'Panorámica de un campo de nieve con cumbres al fondo', pos: '50% 58%' },
   'IMG_20160321_151634_.jpg': { alt: 'Montañera con mochila roja y casco descendiendo por una ladera nevada', pos: '50% 52%' },
   'Picos-2012-H9-09.jpg': { alt: 'Tres personas en el interior de una cueva helada, frente a una gran pared de hielo', pos: '50% 70%' },
+  // Añadidas en diciembre de 2026 (source/carrusel/).
+  'CirculosCoropuna1.jpg': { alt: 'Círculo de piedras en un campo de bloques del volcán Coropuna, con un montañero al fondo', pos: '50% 20%' },
+  'CirculosCoropuna2.jpg': { alt: 'Llanura de gravas rojizas del volcán Coropuna con círculos de piedras apenas marcados y la ladera del volcán al fondo', pos: '50% 8%' },
   // Gráficos (PNG): se muestran completos, sin recortar.
   '01.png': { alt: 'Mapas de precisión horizontal (XY) y vertical (Z) de un levantamiento de un glaciar rocoso, con errores de entre 13 y 108 milímetros según la zona y el método', grafico: true },
   '02.png': { alt: 'Mapa con la posición de seis estaciones de escáner láser (SCAN 1 a SCAN 6) sobre una imagen aérea de un glaciar rocoso y su entorno nevado', grafico: true },
@@ -55,11 +58,13 @@ const orden = [
   '20260829_155921.jpg',
   'IMG-20260826-WA0034.jpg',
   '04.png',
+  'CirculosCoropuna2.jpg',
   '06.png',
   '11187137_817068071664123_797830806343049633_o.jpg',
   'Picos-2012-H9-09.jpg',
   '01.png',
   '02.png',
+  'CirculosCoropuna1.jpg',
   '05.png',
   'IMG_20160321_110524_.jpg',
   '03.png',

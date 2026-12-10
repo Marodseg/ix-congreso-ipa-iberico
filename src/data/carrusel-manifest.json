@@ -340,5 +340,47 @@
         "file": "g06-1671.webp"
       }
     ]
+  },
+  {
+    "id": "x01",
+    "original": "CirculosCoropuna1.jpg",
+    "tipo": "foto",
+    "width": 948,
+    "height": 715,
+    "files": [
+      {
+        "width": 480,
+        "file": "x01-480.webp"
+      },
+      {
+        "width": 800,
+        "file": "x01-800.webp"
+      },
+      {
+        "width": 948,
+        "file": "x01-948.webp"
+      }
+    ]
+  },
+  {
+    "id": "x02",
+    "original": "CirculosCoropuna2.jpg",
+    "tipo": "foto",
+    "width": 927,
+    "height": 705,
+    "files": [
+      {
+        "width": 480,
+        "file": "x02-480.webp"
+      },
+      {
+        "width": 800,
+        "file": "x02-800.webp"
+      },
+      {
+        "width": 927,
+        "file": "x02-927.webp"
+      }
+    ]
   }
 ]
