@@ -27,7 +27,7 @@ Otras órdenes:
 | `pnpm build` | Genera el sitio estático en `dist/` |
 | `pnpm preview` | Sirve el contenido de `dist/` en local |
 | `pnpm convert` | Regenera el HTML de `src/content/` a partir de los documentos Word de `source/docx/` |
-| `pnpm images` | Actualiza los logotipos de `public/img/logos/` a partir de `source/logos/` |
+| `pnpm images` | Actualiza los logotipos de `public/img/logos/` y `public/img/colaboradores/` a partir de `source/logos/` |
 | `pnpm images "<carpeta>"` | Además, genera el carrusel a partir de las fotografías (JPG) y los gráficos (PNG) de esa carpeta |
 
 `pnpm convert` vuelve a escribir los archivos de `src/content/`. Las correcciones editoriales acordadas con la organización (erratas, fechas, textos de Circulares, Contribuciones e Inscripciones, etc.) están en `scripts/convert-docx.mjs` y se reaplican en cada ejecución. Si ha editado esos HTML a mano, revise el resultado antes de conservarlo.
@@ -36,7 +36,7 @@ Otras órdenes:
 
 ```
 source/docx/       Documentos de origen (una carpeta por sección)
-source/logos/      Logotipos del pie y de la cabecera
+source/logos/      Logotipos del pie, de la cabecera y de los colaboradores
 scripts/           Conversión de documentos e imágenes
 src/content/       HTML de cada sección
 src/data/          Menú, título de portada y datos del carrusel

@@ -58,13 +58,16 @@ function resumenJornadas(nodes) {
   if (flat.replace(/\| /g, '|').replace(/ \|/g, '|').trim() !== must[0]) console.warn('! Resumen de jornadas distinto al esperado:', flat);
   const html = `<aside class="resumen" aria-label="Resumen de jornadas">
 <p class="resumen__titulo">IX IPA Ibérico</p>
-<p class="resumen__fecha"><strong>${esc(head[0])}</strong><br>${esc(head[1])}</p>
+<p class="resumen__fecha"><strong>${esc(fechaCongreso(head[0]))}</strong><br>${esc(head[1])}</p>
 <ol class="resumen__dias">
 ${days.map((d) => `<li><span class="resumen__dia">${esc(d.day)}</span><ul>${d.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></li>`).join('\n')}
 </ol>
 </aside>`;
   return { html, start, end: endIdx };
 }
+
+// Fechas del congreso con raya corta y sin coma antes del año: "28-30 junio, 2027" -> "28–30 de junio de 2027".
+const fechaCongreso = (s) => s.replace(/^(\d+)\s*[-–]\s*(\d+)\s+(?:de\s+)?([a-záéíóú]+),?\s+(?:de\s+)?(\d{4})$/i, '$1–$2 de $3 de $4');
 
 // Lista de fechas: párrafos "<strong>1st circular</strong>: <strong>julio 2026</strong>"
 function listaFechas(frag) {
@@ -75,7 +78,7 @@ const innerOf = (n) => n.html.replace(/^<p>/, '').replace(/<\/p>$/, '').replace(
 const out = {};
 
 // Correcciones editoriales acordadas (se reaplican en cada `pnpm convert`).
-// No se toca el PDF de la 1.ª circular. Se mantiene "bianual" del original.
+// No se toca el PDF de la 1.ª circular.
 const NOMBRES_DRA = new Set(['carolina']);
 // Miembros del comité organizador que se muestran sin "Dr./Dra." por indicación de la organización.
 const SIN_TITULO = new Set(['Luis Ernesto Díez', 'Luis Ernesto Diez']);
@@ -106,6 +109,10 @@ function aplicarCorrecciones(html) {
   ];
   for (const [a, b] of pares) html = html.replaceAll(a, b);
   html = html.replaceAll('Registro participación', 'Registro de participación');
+  // Bienvenida (mejoras_web02, diciembre de 2026).
+  html = html.replace('celebración bianual', 'celebración bienal');
+  html = html.replace('(IPA) en las que se reúnen', '(IPA) en los que se reúnen');
+  html = html.replace('con los resultados más recientes o en ejecución de aquellas investigaciones', 'con los resultados de investigaciones recientes o en curso');
   // Fechas oficiales en la web: diciembre 2026 (el PDF de la 1.ª circular no se modifica).
   html = html.replace(/(2nd circular<\/strong>: <strong>)noviembre 2026/g, '$1diciembre 2026');
   html = html.replace(/(Envío resúmenes<\/strong> \(abstracts\): <strong>)noviembre 2026/g, '$1diciembre 2026');
@@ -115,12 +122,9 @@ function aplicarCorrecciones(html) {
   html = html.replace(/(Envío resúmenes<\/strong> \(abstracts\): <strong>diciembre 2026<\/strong> – )<strong>enero 2027<\/strong>/g, '$1<strong>28 febrero 2027</strong>');
   html = html.replace('<li>Aceptación de resúmenes: febrero 2027</li>', '<li>Aceptación de resúmenes: 14 abril 2027</li>');
   html = html.replace(/(\(registration\): <strong>diciembre 2026<\/strong>) - <strong>marzo 2027<\/strong>/g, '$1 – <strong>25 abril 2027</strong> (pronto pago)');
-  html = html.replace(/antes del 25 de abril(?! de 2027)/g, 'antes del 25 de abril de 2027');
-  html = html.replace(/después del 25 de abril(?! de 2027)/g, 'después del 25 de abril de 2027');
-  html = html.replace(/before 25<sup>th<\/sup> april/gi, 'before 25 April 2027');
-  html = html.replace(/after 25<sup>th<\/sup> april/gi, 'after 25 April 2027');
-  html = html.replace(/before 25th april/gi, 'before 25 April 2027');
-  html = html.replace(/after 25th april/gi, 'after 25 April 2027');
+  // Tramos de la tabla de cuotas: el 25 de abril entra en la tarifa reducida.
+  html = html.replace(/\(antes del 25 de abril(?: de 2027)? \/ before 25(?:<sup>th<\/sup>|th)? april(?: 2027)?\)/gi, '(hasta el 25 de abril de 2027, incluido / up to and including 25 April 2027)');
+  html = html.replace(/\(después del 25 de abril(?: de 2027)? \/ after 25(?:<sup>th<\/sup>|th)? april(?: 2027)?\)/gi, '(desde el 26 de abril de 2027 / from 26 April 2027 onwards)');
   html = html.replace(/<td>(250|275|175|200)<\/td>/g, '<td>$1&nbsp;€</td>');
   html = html.replaceAll('Miércoles, 30 de junio, 21:30', 'Miércoles, 30 de junio, 9:30');
   return html;
@@ -132,7 +136,7 @@ const save = (name, html) => fs.writeFileSync(path.join(OUT, name + '.html'), ap
 {
   const { nodes } = await toHtml('01_PortadaWeb');
   const lines = nodes.filter((n) => !n.hasImg).map((n) => n.text);
-  const portada = { linea1: lines[0], linea2: lines[1], lugar: lines[2], fechas: lines[3] };
+  const portada = { linea1: lines[0], linea2: lines[1], lugar: lines[2], fechas: fechaCongreso(lines[3]) };
   fs.writeFileSync('src/data/portada.json', JSON.stringify(portada, null, 2) + '\n');
   console.log('Portada:', portada);
 }
@@ -221,7 +225,7 @@ ${res.html}`);
   const advHtml = '<strong>Se recomienda reservar con antelación</strong>, ya que son fechas de mucha afluencia turística en Potes.';
   save('informacion-general', `
 <section aria-labelledby="lugar">
-<h2 id="lugar">Lugar de Celebración <span class="alt" lang="en">/ place</span></h2>
+<h2 id="lugar">Lugar de celebración <span class="alt" lang="en">/ Venue</span></h2>
 <p class="destacado"><strong>Centro de Estudios Lebaniegos, Potes (Cantabria, España)</strong></p>
 <figure class="foto">
 <img src="/img/contenido/estudios-lebaniegos.webp" width="1000" height="200" alt="Sala de exposiciones del Centro de Estudios Lebaniegos, vista desde arriba, con arcos de piedra y paneles expositivos" loading="lazy" decoding="async">
@@ -271,14 +275,14 @@ ${en.map((x) => x.html).join('\n')}
 </section>
 <section aria-labelledby="formatos">
 <h2 id="formatos">Formatos resúmenes <span class="alt" lang="en">/ abstracts</span></h2>
-<p>Los resúmenes se ajustarán a la plantilla especificada: <a href="${PLANTILLA}" download>plantilla resúmenes / <span lang="en">template abstracts</span></a> (Word, .docx).</p>
+<p>Los resúmenes se ajustarán a la plantilla especificada: <a href="${PLANTILLA}" download>plantilla resúmenes / <span lang="en">Abstract template</span></a> (Word, .docx).</p>
 <h3>Formatos contribuciones <span class="alt" lang="en">/ contributions</span></h3>
 <p>Las contribuciones se ajustarán a la plantilla especificada: <a href="#instrucciones">instrucciones contribuciones / <span lang="en">instructions</span></a>.</p>
 </section>
 <section class="normas" id="instrucciones" lang="es" aria-labelledby="normas-es">
 <h2 id="normas-es">Normas establecidas para el envío de resúmenes</h2>
 <p class="plazo"><strong><em>Hasta el 28 de febrero de 2027</em></strong></p>
-<p>Una vez te hayas registrado, puedes enviarnos el resumen de tu aportación por email (<strong>cada autor puede enviar un máximo de dos resúmenes como primer autor</strong>) a ${correo}</p>
+<p>Una vez se haya registrado, puede enviarnos el resumen de su aportación por email (<strong>cada autor puede enviar un máximo de dos resúmenes como primer autor</strong>) a ${correo}</p>
 <p>Se solicita a los participantes registrados que envíen sus trabajos en formato Word (.doc o .docx) utilizando la <a href="${PLANTILLA}" download><strong>plantilla oficial</strong></a> proporcionada.</p>
 <ul>
 <li><strong>Asunto</strong>: <strong><em>Contribución al IX Congreso Ibérico Permafrost</em></strong></li>
@@ -356,12 +360,12 @@ ${body.map(rowHtml).join('\n')}
 <li>Acreditación para asistir a todas las actividades del congreso y presentar comunicaciones en las sesiones</li>
 <li>Documentación del congreso (actas, programa)</li>
 <li>Certificados de asistencia y presentación de comunicaciones</li>
-<li>Participación en las salidas de campo</li>
+<li>Participación en la salida de campo</li>
 <li>Café de pausas</li>
 <li>Cena de clausura</li>
 </ul>
 <h2 id="reembolsos-es">Reembolsos</h2>
-<p>En caso de baja del congreso, se podrá reembolsar el importe total de la inscripción antes del 16 de mayo y el 50&nbsp;% del importe entre el 17 de mayo y el 1 de junio. No se realizarán reembolsos después del 1 de junio.</p>
+<p>En caso de baja del congreso, se podrá reembolsar el importe total de la inscripción hasta el 16 de mayo (incluido) y el 50&nbsp;% del importe entre el 17 de mayo y el 1 de junio. No se realizarán reembolsos después del 1 de junio.</p>
 </section>
 <section class="tramite" lang="en" aria-labelledby="incluye-en">
 <h2 id="incluye-en">The price includes</h2>
@@ -369,12 +373,12 @@ ${body.map(rowHtml).join('\n')}
 <li>Accreditation to attend all congress activities and present papers in the sessions</li>
 <li>Congress materials (proceedings, program)</li>
 <li>Certificates of attendance and presentation of papers</li>
-<li>Participation in field trips</li>
+<li>Participation in the field trip</li>
 <li>Coffee breaks</li>
 <li>Closing dinner</li>
 </ul>
 <h2 id="reembolsos-en">Refunds</h2>
-<p>In case of cancellation, the full registration fee will be refunded before May 16th, and 50% of the fee will be refunded between May 17th and June 1st. No refunds will be issued after June 1st.</p>
+<p>In case of cancellation, the full registration fee will be refunded up to and including May 16th, and 50% of the fee will be refunded between May 17th and June 1st. No refunds will be issued after June 1st.</p>
 </section>
 <section class="tramite" lang="es" aria-labelledby="form-es">
 <h2 id="form-es">Formulario de inscripción</h2>
@@ -387,13 +391,22 @@ ${body.map(rowHtml).join('\n')}
 }
 
 // ---------- 09 Colaboradores y patrocinadores ----------
+// Los logotipos de colaboradores los envió la organización (mejoras_web02, diciembre de 2026);
+// los originales están en source/logos/ y `pnpm images` genera los WebP de public/img/colaboradores/.
+// Para añadir otro, inclúyalo en esta lista y en la de scripts/optimize-images.mjs.
 {
   const { nodes } = await toHtml('09_ColaboradoresPatrocinadores');
   const n = nodes.filter((x) => !isBanner(x) && x.text !== '.');
+  const COLABORADORES = [
+    { file: 'departamento-geografia-geo', w: 320, h: 320, nombre: 'Departamento de Geografía, Urbanismo y Ordenación del Territorio', centro: 'Universidad de Cantabria' },
+    { file: 'gimena', w: 589, h: 320, nombre: 'Grupo de Estudio y Gestión del Medio Natural (GIMENA)', centro: 'Departamento de Geografía, Urbanismo y Ordenación del Territorio' },
+  ];
   save('colaboradores', `
 <section aria-labelledby="colab">
 <h2 id="colab">Colaboradores <span class="alt" lang="en">/ collaborations</span></h2>
-<p><em>${esc(n[1].text)}</em></p>
+<ul class="colaboradores">
+${COLABORADORES.map((c) => `<li><img src="/img/colaboradores/${c.file}.webp" width="${c.w}" height="${c.h}" alt="" loading="lazy" decoding="async"><p><span class="colaboradores__nombre">${esc(c.nombre)}</span> <span class="colaboradores__centro">${esc(c.centro)}</span></p></li>`).join('\n')}
+</ul>
 </section>
 <section aria-labelledby="patro">
 <h2 id="patro">Patrocinadores <span class="alt" lang="en">/ sponsors</span></h2>

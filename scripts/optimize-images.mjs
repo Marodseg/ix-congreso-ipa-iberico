@@ -92,6 +92,19 @@ for (const [name, { file, h }] of Object.entries(logos)) {
   console.log(name, m.width + 'x' + m.height, '->', info.width + 'x' + info.height);
 }
 
+// Logotipos de colaboradores (página Colaboradores y patrocinadores). "h" es el doble de la altura mostrada.
+const colaboradores = {
+  'departamento-geografia-geo': { file: 'colaborador-departamento-geografia-geo.png', h: 320 },
+  gimena: { file: 'colaborador-gimena.jpg', h: 320 },
+};
+fs.mkdirSync(`${out}/colaboradores`, { recursive: true });
+for (const [name, { file, h }] of Object.entries(colaboradores)) {
+  const trimmed = await sharp(path.join(logoDir, file)).trim({ threshold: 8 }).toBuffer();
+  await sharp(trimmed).resize({ height: h, withoutEnlargement: true }).webp({ quality: 86, alphaQuality: 95, effort: 6 }).toFile(`${out}/colaboradores/${name}.webp`);
+  const info = await sharp(`${out}/colaboradores/${name}.webp`).metadata();
+  console.log(name, '->', info.width + 'x' + info.height);
+}
+
 // Logotipo para descargar (presentaciones y pósteres): PNG sin metadatos
 fs.mkdirSync('public/descargas', { recursive: true });
 await sharp(path.join(logoDir, logos.congreso.file))
