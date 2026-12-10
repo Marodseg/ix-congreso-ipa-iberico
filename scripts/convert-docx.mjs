@@ -48,9 +48,9 @@ function resumenJornadas(nodes) {
   const endIdx = nodes.findIndex((n, k) => k > i && n.text === 'Picos de Europa');
   const head = nodes.slice(start + 1, i).map((n) => n.text); // 28-30 junio 2027 / Potes (Cantabria)
   const days = [
-    { day: 'Lunes 28 junio', items: ['Registro', 'Apertura', 'Presentaciones'] },
-    { day: 'Martes 29 junio', items: ['Presentaciones', 'Clausura', 'Cena congreso'] },
-    { day: 'Miércoles 30 junio', items: ['Salida de campo: Picos de Europa'] },
+    { day: 'Lunes, 28 de junio', items: ['Registro', 'Apertura', 'Presentaciones'] },
+    { day: 'Martes, 29 de junio', items: ['Presentaciones', 'Clausura', 'Cena congreso'] },
+    { day: 'Miércoles, 30 de junio', items: ['Salida de campo: Picos de Europa'] },
   ];
   // Verificación contra el texto original
   const flat = nodes.slice(i, endIdx + 1).map((n) => n.text.replace(/^\s+/, '')).join('|').replace(/\s+/g, ' ');
@@ -120,8 +120,12 @@ function aplicarCorrecciones(html) {
   // Calendario definitivo (mejoras de la organización, diciembre de 2026).
   html = html.replace(/<li>Habilitación de web: septiembre 2026<\/li>\n?/g, '');
   html = html.replace(/(Envío resúmenes<\/strong> \(abstracts\): <strong>diciembre 2026<\/strong> – )<strong>enero 2027<\/strong>/g, '$1<strong>28 febrero 2027</strong>');
-  html = html.replace('<li>Aceptación de resúmenes: febrero 2027</li>', '<li>Aceptación de resúmenes: 14 abril 2027</li>');
-  html = html.replace(/(\(registration\): <strong>diciembre 2026<\/strong>) - <strong>marzo 2027<\/strong>/g, '$1 – <strong>25 abril 2027</strong> (pronto pago)');
+  html = html.replace('<li>Aceptación de resúmenes: febrero 2027</li>', '<li><strong>Aceptación de resúmenes</strong>: <strong>14 abril 2027</strong></li>');
+  html = html.replace('<strong>Registro de participación </strong>(registration)', '<strong>Registro de participación</strong> (registration)');
+  html = html.replace('<strong>mayo de 2027</strong>', '<strong>mayo 2027</strong>');
+  html = html.replace('<strong>Celebración de congreso</strong>: finales de junio 2027', '<strong>Celebración del congreso</strong>: <strong>28–30 junio 2027</strong>');
+  html = html.replaceAll('SESIÓN POSTERS', 'SESIÓN PÓSTERES');
+  html = html.replace(/(\(registration\): ?<strong>diciembre 2026<\/strong>) - <strong>marzo 2027<\/strong>/g, '$1 – <strong>25 abril 2027</strong> (pronto pago)');
   // Tramos de la tabla de cuotas: el 25 de abril entra en la tarifa reducida.
   html = html.replace(/\(antes del 25 de abril(?: de 2027)? \/ before 25(?:<sup>th<\/sup>|th)? april(?: 2027)?\)/gi, '(hasta el 25 de abril de 2027, incluido / up to and including 25 April 2027)');
   html = html.replace(/\(después del 25 de abril(?: de 2027)? \/ after 25(?:<sup>th<\/sup>|th)? april(?: 2027)?\)/gi, '(desde el 26 de abril de 2027 / from 26 April 2027 onwards)');
@@ -162,7 +166,7 @@ ${n[iEn].html}
 // en la web: lo recoge el PDF. Para publicar otra circular, añadir un <li> a esta lista y copiar su PDF a public/docs/.
 {
   const CIRCULARES = [
-    { etiqueta: 'Descargar la 1ª circular (PDF)', archivo: '01_Circular_IX_IPA_Iberico.pdf', info: '3 páginas, 263 KB' },
+    { etiqueta: 'Descargar la 1.ª circular (PDF)', archivo: '01_Circular_IX_IPA_Iberico.pdf', info: '3 páginas, 263 KB' },
   ];
   const flecha = '<svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 1.5v9m0 0L4.5 7M8 10.5L11.5 7M2.5 13.5h11" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
   save('circulares', `
@@ -282,7 +286,7 @@ ${en.map((x) => x.html).join('\n')}
 <section class="normas" id="instrucciones" lang="es" aria-labelledby="normas-es">
 <h2 id="normas-es">Normas establecidas para el envío de resúmenes</h2>
 <p class="plazo"><strong><em>Hasta el 28 de febrero de 2027</em></strong></p>
-<p>Una vez se haya registrado, puede enviarnos el resumen de su aportación por email (<strong>cada autor puede enviar un máximo de dos resúmenes como primer autor</strong>) a ${correo}</p>
+<p>Una vez se haya registrado, puede enviarnos el resumen de su aportación por email (<strong>cada autor puede enviar un máximo de dos resúmenes como primer autor</strong>) a ${correo}.</p>
 <p>Se solicita a los participantes registrados que envíen sus trabajos en formato Word (.doc o .docx) utilizando la <a href="${PLANTILLA}" download><strong>plantilla oficial</strong></a> proporcionada.</p>
 <ul>
 <li><strong>Asunto</strong>: <strong><em>Contribución al IX Congreso Ibérico Permafrost</em></strong></li>
@@ -299,18 +303,18 @@ ${en.map((x) => x.html).join('\n')}
 </ul>
 <h4>Pósteres</h4>
 <ul class="directrices">
-<li><span class="et">b1)</span> Dimensiones de un póster vertical tamaño A0 (84 x 119 cm; 33,1 x 46,8 pulgadas).</li>
+<li><span class="et">b1)</span> Dimensiones de un póster vertical tamaño A0 (84 × 119 cm; 33,1 × 46,8 pulgadas).</li>
 <li><span class="et">b2)</span> Es obligatorio que aparezca el logotipo del congreso (${logoEs}).</li>
 </ul>
 </section>
 <section class="normas" lang="en" aria-labelledby="normas-en">
 <h2 id="normas-en">Rules for abstract submissions</h2>
 <p class="plazo"><strong><em>Until February 28th, 2027</em></strong></p>
-<p>Once you have registered, you can send us the abstract of your contribution by email (<strong>each author may submit a maximum of two abstracts as the first author</strong>) to ${correo}</p>
+<p>Once you have registered, you can send us the abstract of your contribution by email (<strong>each author may submit a maximum of two abstracts as the first author</strong>) to ${correo}.</p>
 <p>Registered participants are requested to submit their papers in Word format (.doc or .docx) using the <a href="${PLANTILLA}" download><strong>official template</strong></a> provided.</p>
 <ul>
 <li><strong>Subject</strong>: <strong><em>Contribución al IX Congreso Ibérico Permafrost</em></strong></li>
-<li>The body of the <strong>message</strong> will indicate: <strong><em>title</em></strong>, <strong><em>authors</em></strong>, <strong><em>modality</em></strong> (oral or poster)</li>
+<li>The body of the <strong>message</strong> should indicate: <strong><em>title</em></strong>, <strong><em>authors</em></strong>, <strong><em>modality</em></strong> (oral or poster)</li>
 <li><strong>Attach</strong> the contribution (Word file) according to the <a href="${PLANTILLA}" download>template</a>.</li>
 </ul>
 <p>It will be the responsibility of the author submitting the contribution to bring the presentation to the congress.</p>
@@ -319,11 +323,11 @@ ${en.map((x) => x.html).join('\n')}
 <h4>Oral presentations</h4>
 <ul class="directrices">
 <li><span class="et">a1)</span> It is mandatory that the logo of the congress (${logoEn}), place and date appear at the beginning of your presentation.</li>
-<li><span class="et">a2)</span> Duration of <strong>oral presentations</strong> likely limited to <strong>10 minutes</strong> followed by 2 minutes for questions.</li>
+<li><span class="et">a2)</span> <strong>Oral presentations</strong> will probably be limited to <strong>10 minutes</strong>, followed by 2 minutes for questions.</li>
 </ul>
 <h4>Posters</h4>
 <ul class="directrices">
-<li><span class="et">b1)</span> According to dimensions of A0-sized portrait (i.e., up to 84 cm wide by 119 cm tall, 33.1 inches wide by 46.8 inches tall)</li>
+<li><span class="et">b1)</span> Portrait A0 size (84 cm wide by 119 cm tall; 33.1 by 46.8 inches).</li>
 <li><span class="et">b2)</span> It is mandatory that the logo of the congress appears (${logoEn}).</li>
 </ul>
 </section>`);
@@ -410,7 +414,7 @@ ${COLABORADORES.map((c) => `<li><img src="/img/colaboradores/${c.file}.webp" wid
 </section>
 <section aria-labelledby="patro">
 <h2 id="patro">Patrocinadores <span class="alt" lang="en">/ sponsors</span></h2>
-<p><em>${esc(n[3].text)}</em></p>
+<p><em>Próximamente <span lang="en">/ coming soon</span></em></p>
 </section>`);
   console.log('09:', n.map((x) => x.text));
 }

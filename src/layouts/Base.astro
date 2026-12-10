@@ -11,8 +11,9 @@ interface Props {
   descripcion: string;
   slug?: string;
   inicio?: boolean;
+  noindex?: boolean;
 }
-const { titulo, descripcion, slug, inicio = false } = Astro.props;
+const { titulo, descripcion, slug, inicio = false, noindex = false } = Astro.props;
 const sitio = 'IX Congreso Ibérico de la IPA, Potes 2027';
 const base = import.meta.env.BASE_URL;
 // Si el sitio tiene dirección definitiva (variable SITE), se publican la URL canónica y la imagen para compartir.
@@ -33,7 +34,8 @@ const titleTag = inicio ? `${sitio}` : `${titulo}: ${sitio}`;
     <meta property="og:locale" content="es_ES" />
     <meta property="og:title" content={titleTag} />
     <meta property="og:description" content={descripcion} />
-    {urlCanonica && <link rel="canonical" href={urlCanonica} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && urlCanonica && <link rel="canonical" href={urlCanonica} />}
     {urlCanonica && <meta property="og:url" content={urlCanonica} />}
     {urlImagen && <meta property="og:image" content={urlImagen} />}
     {urlImagen && <meta property="og:image:alt" content="Logotipo del IX Congreso Ibérico de la IPA" />}
