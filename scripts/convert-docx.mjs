@@ -199,6 +199,8 @@ ${CIRCULARES.map((c) => `<li class="descarga"><a class="btn btn--primario" href=
   // Incorporaciones al comité científico posteriores al docx (por indicación de la organización).
   html += '<li><span class="persona">Dr. Miguel Ramos</span> <span class="centro">Universidad de Alcalá</span></li>\n';
   html += '</ul>\n</section>';
+  // Persona de contacto del comité organizador (por indicación de la organización).
+  html = html.replace('</ul>\n</section>\n', '</ul>\n<p class="contacto"><span class="contacto__etiqueta">Persona de contacto <span class="alt" lang="en">/ person to contact</span></span> Manuel Gómez Lende, <a href="mailto:gomezlendem@unican.es">gomezlendem@unican.es</a></p>\n</section>\n');
   save('comites', html);
 }
 
@@ -406,12 +408,14 @@ ${body.map(rowHtml).join('\n')}
   const COLABORADORES = [
     { file: 'departamento-geografia-geo', w: 320, h: 320, nombre: 'Departamento de Geografía, Urbanismo y Ordenación del Territorio', centro: 'Universidad de Cantabria' },
     { file: 'gimena', w: 589, h: 320, nombre: 'Grupo de Estudio y Gestión del Medio Natural (GIMENA)', centro: 'Departamento de Geografía, Urbanismo y Ordenación del Territorio' },
+    // Logotipo pequeño (163 × 54 px una vez recortado): se muestra a su tamaño para que no se vea borroso.
+    { file: 'ministerio-ciencia', w: 163, h: 54, alto: 3.4, nombre: 'Proyecto PID2024-161150NB-I00', centro: 'Ministerio de Ciencia, Innovación y Universidades' },
   ];
   save('colaboradores', `
 <section aria-labelledby="colab">
 <h2 id="colab">Colaboradores <span class="alt" lang="en">/ collaborations</span></h2>
 <ul class="colaboradores">
-${COLABORADORES.map((c) => `<li><img src="/img/colaboradores/${c.file}.webp" width="${c.w}" height="${c.h}" alt="" loading="lazy" decoding="async"><p><span class="colaboradores__nombre">${esc(c.nombre)}</span> <span class="colaboradores__centro">${esc(c.centro)}</span></p></li>`).join('\n')}
+${COLABORADORES.map((c) => `<li><img src="/img/colaboradores/${c.file}.webp" width="${c.w}" height="${c.h}" alt=""${c.alto ? ` style="--alto:${c.alto}rem"` : ''} loading="lazy" decoding="async"><p><span class="colaboradores__nombre">${esc(c.nombre)}</span> <span class="colaboradores__centro">${esc(c.centro)}</span></p></li>`).join('\n')}
 </ul>
 </section>
 <section aria-labelledby="patro">

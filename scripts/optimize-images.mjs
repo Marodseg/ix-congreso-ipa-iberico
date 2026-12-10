@@ -123,6 +123,8 @@ for (const [name, { file, h }] of Object.entries(logos)) {
 const colaboradores = {
   'departamento-geografia-geo': { file: 'colaborador-departamento-geografia-geo.png', h: 320 },
   gimena: { file: 'colaborador-gimena.jpg', h: 320 },
+  // Enviado a 182 × 61 px: se conserva su tamaño (no se amplía).
+  'ministerio-ciencia': { file: 'colaborador-ministerio-ciencia.png', h: 320 },
 };
 fs.mkdirSync(`${out}/colaboradores`, { recursive: true });
 for (const [name, { file, h }] of Object.entries(colaboradores)) {

@@ -222,12 +222,14 @@ button[hidden], .carrusel__barra[hidden] { display: none !important; }
 .centro { color: var(--suave); font-size: 0.97rem; }
 @media (min-width: 46rem) { .personas { grid-template-columns: 1fr 1fr; column-gap: 2.5rem; } }
 .prosa > section > .personas { max-width: none; }
+.contacto { margin: 0.25rem 0 0; padding: 0.9rem 1.1rem; background: var(--niebla); border-left: 4px solid var(--marino); }
+.contacto__etiqueta { display: block; font-weight: 700; color: var(--marino); }
 
 /* Colaboradores: logotipo y nombre de cada entidad */
 .prosa > section > .colaboradores { max-width: none; }
 .colaboradores { list-style: none; padding: 0 !important; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: 2rem 3rem; align-items: flex-start; }
 .colaboradores li { display: flex; flex-direction: column; gap: 0.75rem; max-width: 18.5rem; }
-.colaboradores img { height: 10rem; width: auto; max-width: 100%; object-fit: contain; object-position: left; }
+.colaboradores img { height: var(--alto, 10rem); width: auto; max-width: 100%; object-fit: contain; object-position: left; }
 .colaboradores p { margin: 0; text-align: start !important; hyphens: manual !important; display: flex; flex-direction: column; line-height: 1.4; }
 .colaboradores__nombre { font-weight: 700; color: var(--tinta); }
 .colaboradores__centro { color: var(--suave); font-size: 0.97rem; }
