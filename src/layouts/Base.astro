@@ -12,16 +12,18 @@ interface Props {
   slug?: string;
   inicio?: boolean;
   noindex?: boolean;
+  tituloPagina?: string; // <title> completo, si no sirve el formato «Sección: sitio»
+  datosEstructurados?: Record<string, unknown>; // JSON-LD (schema.org)
 }
-const { titulo, descripcion, slug, inicio = false, noindex = false } = Astro.props;
-const sitio = 'IX Congreso Ibérico de la IPA, Potes 2027';
+const { titulo, descripcion, slug, inicio = false, noindex = false, tituloPagina, datosEstructurados } = Astro.props;
+const sitio = 'IX Congreso Ibérico de Permafrost (IPA), Potes 2027';
 const base = import.meta.env.BASE_URL;
 // Si el sitio tiene dirección definitiva (variable SITE), se publican la URL canónica y la imagen para compartir.
 const origen = Astro.site;
 const urlCanonica = origen ? new URL(Astro.url.pathname, origen).href : undefined;
 // Imagen para compartir (1200 × 630): se genera con `pnpm share-image` a partir de source/compartir/compartir.html.
 const urlImagen = origen ? new URL(`${base}img/compartir.jpg`, origen).href : undefined;
-const titleTag = inicio ? `${sitio}` : `${titulo}: ${sitio}`;
+const titleTag = tituloPagina ?? (inicio ? sitio : `${titulo}: ${sitio}`);
 ---
 <!doctype html>
 <html lang="es">
@@ -45,6 +47,7 @@ const titleTag = inicio ? `${sitio}` : `${titulo}: ${sitio}`;
     {urlImagen && <meta property="og:image:height" content="630" />}
     {urlImagen && <meta property="og:image:alt" content="IX Congreso Ibérico de la International Permafrost Association: Potes, Cantabria (España), 28–30 de junio de 2027" />}
     <meta name="twitter:card" content={urlImagen ? 'summary_large_image' : 'summary'} />
+    {datosEstructurados && <script type="application/ld+json" set:html={JSON.stringify(datosEstructurados).replace(/</g, '\\u003c')} />}
     <script is:inline>document.documentElement.classList.add('js');</script>
     <link rel="icon" type="image/png" href={`${base}favicon.png`} />
     <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />

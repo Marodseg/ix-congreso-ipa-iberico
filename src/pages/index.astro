@@ -1,7 +1,44 @@
 ---
 import Base from '../layouts/Base.astro';
 import html from '../content/bienvenida.html?raw';
+
+const descripcion = 'IX Congreso Ibérico de la International Permafrost Association sobre permafrost y procesos periglaciares. Potes (Cantabria), 28–30 de junio de 2027.';
+
+// Datos estructurados (schema.org/Event) para que los buscadores reconozcan el congreso, sus fechas y su lugar.
+// Solo se publican cuando el sitio tiene dirección definitiva (variable SITE).
+const origen = Astro.site;
+const base = import.meta.env.BASE_URL;
+const url = (ruta: string) => new URL(`${base}${ruta}`, origen).href;
+const evento = origen && {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: 'IX Congreso Ibérico de la International Permafrost Association (IX IPA Ibérico)',
+  alternateName: 'IX Congreso Ibérico de Permafrost de la IPA',
+  description: descripcion,
+  url: url(''),
+  image: [url('img/compartir.jpg'), url('descargas/logo-ix-ipa-iberico.png')],
+  startDate: '2027-06-28',
+  endDate: '2027-06-30',
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  inLanguage: ['es', 'pt', 'en'],
+  location: {
+    '@type': 'Place',
+    name: 'Centro de Estudios Lebaniegos',
+    address: { '@type': 'PostalAddress', addressLocality: 'Potes', postalCode: '39570', addressRegion: 'Cantabria', addressCountry: 'ES' },
+  },
+  organizer: { '@type': 'Organization', name: 'Comité Organizador del IX Congreso Ibérico de la IPA', url: url('comites/') },
+  offers: {
+    '@type': 'AggregateOffer',
+    priceCurrency: 'EUR',
+    lowPrice: 175,
+    highPrice: 275,
+    offerCount: 4,
+    availability: 'https://schema.org/InStock',
+    url: 'https://www.fltq.com/congresos/CONIPA-27.html',
+  },
+};
 ---
-<Base titulo="Bienvenida" descripcion="IX Congreso Ibérico de la International Permafrost Association. Potes (Cantabria), 28–30 de junio de 2027, en el Centro de Estudios Lebaniegos." inicio>
+<Base titulo="Bienvenida" tituloPagina="IX Congreso Ibérico de Permafrost (IPA): Potes, 28–30 de junio de 2027" descripcion={descripcion} inicio datosEstructurados={evento || undefined}>
   <div class="prosa" set:html={html} />
 </Base>
