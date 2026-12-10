@@ -29,6 +29,7 @@ Otras órdenes:
 | `pnpm convert` | Regenera el HTML de `src/content/` a partir de los documentos Word de `source/docx/` |
 | `pnpm images` | Actualiza los logotipos de `public/img/logos/` y `public/img/colaboradores/` a partir de `source/logos/` |
 | `pnpm images "<carpeta>"` | Además, genera el carrusel a partir de las fotografías (JPG) y los gráficos (PNG) de esa carpeta |
+| `pnpm share-image` | Regenera `public/img/compartir.jpg`, la imagen que se ve al compartir un enlace de la web, a partir de `source/compartir/compartir.html` (necesita Chrome) |
 
 `pnpm convert` vuelve a escribir los archivos de `src/content/`. Las correcciones editoriales acordadas con la organización (erratas, fechas, textos de Circulares, Contribuciones e Inscripciones, etc.) están en `scripts/convert-docx.mjs` y se reaplican en cada ejecución. Si ha editado esos HTML a mano, revise el resultado antes de conservarlo.
 
